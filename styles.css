@@ -471,7 +471,7 @@ button {
   width: 100%;
   height: auto;
   image-rendering: pixelated;
-  cursor: crosshair;
+  cursor: pointer;
 }
 
 .sr-only {

@@ -1,7 +1,6 @@
 /**
  * Interactive Pixel Field + 5-Band Pixel-Art Wordmark + Ambient Healthcare/IT Pixel Rain
- * Renders Mohamed Tarek El-Tantawy in Omarchy's signature 5-band pixel style
- * with gentle ambient pixel-art rain (pill strips, injections, Claude, Gemini, AI, medical & code sprites).
+ * + Click-Triggered Wordmark Animation Engine (Cyberpunk, Cosmic, Hacker, EMP Shatter, Synthwave).
  */
 
 const GLYPHS = {
@@ -189,14 +188,14 @@ const GLYPHS = {
 
 /* Pixel-art palette codes for ambient falling healthcare & AI/IT sprites */
 const SPRITE_COLORS = {
-  "1": "#133b66", // deep navy shade
-  "2": "#1c6ea4", // HIMSS cerulean
-  "3": "#38bdf8", // HIMSS azure
-  "4": "#8cd8fc", // sky highlight
-  "5": "#e0f4ff", // ice-white glint
-  "6": "#d97757", // Claude terracotta
-  "7": "#f2b097", // Claude warm highlight
-  "8": "#818cf8", // Gemini indigo-blue accent
+  "1": "#133b66",
+  "2": "#1c6ea4",
+  "3": "#38bdf8",
+  "4": "#8cd8fc",
+  "5": "#e0f4ff",
+  "6": "#d97757",
+  "7": "#f2b097",
+  "8": "#818cf8",
 };
 
 /* Hand-crafted Healthcare IT & AI Pixel-Art Sprites */
@@ -322,6 +321,49 @@ const RAIN_SPRITES = [
   },
 ];
 
+/* 5 Interactive Click Animation Presets */
+const FX_MODES = [
+  {
+    id: "cyberpunk",
+    labelEn: "⚡ Cyberpunk Overdrive",
+    labelAr: "⚡ وضع سايبربانك",
+    duration: 2.8,
+    burstColors: ["#ff2a85", "#00f5ff", "#fcee0a", "#ffffff"],
+  },
+  {
+    id: "cosmic",
+    labelEn: "✦ Cosmic Supernova",
+    labelAr: "✦ انفجار كوني",
+    duration: 3.1,
+    burstColors: ["#fff7ff", "#c084fc", "#38bdf8", "#f472b6", "#818cf8"],
+  },
+  {
+    id: "hacker",
+    labelEn: ">_ Hacker Matrix Decrypt",
+    labelAr: ">_ فك تشفير ماتريكس",
+    duration: 3.0,
+    burstColors: ["#ecfdf5", "#86efac", "#22c55e", "#15803d"],
+  },
+  {
+    id: "emp",
+    labelEn: "◈ Ripperdoc EMP Shatter",
+    labelAr: "◈ نبضة EMP الكهرومغناطيسية",
+    duration: 2.9,
+    burstColors: ["#e0f4ff", "#38bdf8", "#818cf8", "#00f5ff"],
+  },
+  {
+    id: "synthwave",
+    labelEn: "▲ Synthwave Plasma",
+    labelAr: "▲ موجة بلازما ريترو",
+    duration: 2.9,
+    burstColors: ["#fff0f6", "#ff6ec7", "#a855f7", "#38bdf8"],
+  },
+];
+
+const COSMIC_BANDS = ["#fff7ff", "#e879f9", "#a855f7", "#6366f1", "#312e81"];
+const HACKER_BANDS = ["#ecfdf5", "#86efac", "#22c55e", "#16a34a", "#14532d"];
+const SYNTH_BANDS = ["#fff0f6", "#ff6ec7", "#c084fc", "#38bdf8", "#1d4ed8"];
+
 function getThemePalette() {
   const styles = getComputedStyle(document.documentElement);
   const read = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
@@ -374,11 +416,14 @@ function buildWordmarkGrid(lines, letterGap = 2, lineGap = 4) {
         const bandIdx = Math.min(4, Math.floor(r / 2));
         for (let c = 0; c < gWidth; c++) {
           if (glyph[r][c] === "#") {
+            const hash = Math.abs(Math.sin((cursorX + c) * 12.9898 + (offsetY + r) * 78.233) * 43758.5453) % 1;
             cells.push({
               x: cursorX + c,
               y: offsetY + r,
               band: bandIdx,
               phase: (cursorX + c) * 0.14 + r * 0.25 + lineIdx * 1.1,
+              seed: hash,
+              angle: hash * Math.PI * 2,
             });
           }
         }
@@ -423,6 +468,217 @@ export function initHeroPixelSystem() {
   let heroW = 1280;
   let heroH = 800;
 
+  /* ---------- Click-Triggered Wordmark FX + Background Particle Bursts ---------- */
+  let fxBag = [];
+  let activeFx = null; // { mode, startTime, duration, originX, originY, colOrder }
+  let fxParticles = []; // crisp pixel particles on bgCanvas
+  let fxRings = []; // expanding shockwave rings on bgCanvas
+
+  function nextFxMode() {
+    if (fxBag.length === 0) {
+      fxBag = [...FX_MODES];
+      for (let i = fxBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fxBag[i], fxBag[j]] = [fxBag[j], fxBag[i]];
+      }
+      // Avoid immediate repeat across bag boundary
+      if (activeFx && fxBag[fxBag.length - 1].id === activeFx.mode.id && fxBag.length > 1) {
+        [fxBag[0], fxBag[fxBag.length - 1]] = [fxBag[fxBag.length - 1], fxBag[0]];
+      }
+    }
+    return fxBag.pop();
+  }
+
+  function spawnFxBurst(mode, heroClickX, heroClickY) {
+    const colors = mode.burstColors;
+    const count = mode.id === "hacker" ? 42 : 34;
+
+    if (mode.id === "cosmic" || mode.id === "emp") {
+      fxRings.push({
+        x: heroClickX,
+        y: heroClickY,
+        radius: 10,
+        maxRadius: Math.max(heroW, heroH) * 0.45,
+        speed: mode.id === "emp" ? 560 : 380,
+        color: mode.id === "emp" ? "#38bdf8" : "#c084fc",
+        alpha: 0.75,
+      });
+    }
+
+    for (let i = 0; i < count; i++) {
+      const color = colors[i % colors.length];
+      if (mode.id === "hacker") {
+        // Matrix falling pixel streaks spawning across wordmark width
+        const wmRect = wmCanvas.getBoundingClientRect();
+        const heroRect = heroEl.getBoundingClientRect();
+        const relLeft = wmRect.left - heroRect.left;
+        const relTop = wmRect.top - heroRect.top;
+        fxParticles.push({
+          kind: "matrix",
+          x: relLeft + Math.random() * wmRect.width,
+          y: relTop + Math.random() * wmRect.height * 0.6,
+          vx: 0,
+          vy: 140 + Math.random() * 210,
+          size: 4 + (i % 2) * 2,
+          color,
+          life: 0,
+          maxLife: 1.1 + Math.random() * 1.2,
+          twinkle: Math.random() * Math.PI * 2,
+        });
+      } else if (mode.id === "cosmic") {
+        // Orbital twinkling stars expanding from click
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const speed = 70 + Math.random() * 210;
+        fxParticles.push({
+          kind: "star",
+          x: heroClickX,
+          y: heroClickY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: i % 3 === 0 ? 6 : 4,
+          color,
+          life: 0,
+          maxLife: 1.4 + Math.random() * 1.2,
+          twinkle: Math.random() * Math.PI * 2,
+        });
+      } else if (mode.id === "cyberpunk") {
+        // Horizontal glitch shards & neon sparks
+        const dir = i % 2 === 0 ? 1 : -1;
+        fxParticles.push({
+          kind: "glitch",
+          x: heroClickX + (Math.random() - 0.5) * 380,
+          y: heroClickY + (Math.random() - 0.5) * 140,
+          vx: dir * (160 + Math.random() * 260),
+          vy: (Math.random() - 0.5) * 45,
+          size: 5,
+          widthMult: 2 + Math.floor(Math.random() * 4),
+          color,
+          life: 0,
+          maxLife: 0.55 + Math.random() * 0.75,
+          twinkle: 0,
+        });
+      } else {
+        // Radial crisp pixel sparks (EMP & Synthwave)
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 110 + Math.random() * 280;
+        fxParticles.push({
+          kind: "spark",
+          x: heroClickX,
+          y: heroClickY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 4 + (i % 2) * 2,
+          color,
+          life: 0,
+          maxLife: 0.9 + Math.random() * 0.9,
+          twinkle: 0,
+        });
+      }
+    }
+  }
+
+  function drawFxParticles(dt, timeSec) {
+    // Draw expanding pixel-crisp rings
+    for (let i = fxRings.length - 1; i >= 0; i--) {
+      const ring = fxRings[i];
+      ring.radius += ring.speed * dt;
+      ring.alpha = Math.max(0, 0.75 * (1 - ring.radius / ring.maxRadius));
+      if (ring.alpha <= 0.01) {
+        fxRings.splice(i, 1);
+        continue;
+      }
+      bgCtx.save();
+      bgCtx.strokeStyle = ring.color;
+      bgCtx.globalAlpha = ring.alpha;
+      bgCtx.lineWidth = 3;
+      bgCtx.beginPath();
+      bgCtx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
+      bgCtx.stroke();
+      bgCtx.restore();
+    }
+
+    // Draw particles
+    for (let i = fxParticles.length - 1; i >= 0; i--) {
+      const p = fxParticles[i];
+      p.life += dt;
+      if (p.life >= p.maxLife) {
+        fxParticles.splice(i, 1);
+        continue;
+      }
+      const prog = p.life / p.maxLife;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      if (p.kind === "star" || p.kind === "spark") {
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+      }
+
+      let alpha = (1 - prog) * 0.85;
+      if (p.kind === "star") {
+        alpha *= 0.55 + 0.45 * Math.sin(timeSec * 14 + p.twinkle);
+      }
+
+      bgCtx.save();
+      bgCtx.globalAlpha = Math.max(0, alpha);
+      bgCtx.fillStyle = p.color;
+
+      if (p.kind === "star") {
+        // Crisp 5-pixel retro cross star
+        const s = Math.max(2, Math.floor(p.size * 0.5));
+        const rx = Math.round(p.x);
+        const ry = Math.round(p.y);
+        bgCtx.fillRect(rx - s, ry, s * 3, s);
+        bgCtx.fillRect(rx, ry - s, s, s * 3);
+      } else if (p.kind === "glitch") {
+        bgCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size * p.widthMult, p.size);
+      } else if (p.kind === "matrix") {
+        // Vertical 3-cell trailing matrix drop
+        bgCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        bgCtx.globalAlpha = alpha * 0.5;
+        bgCtx.fillRect(Math.round(p.x), Math.round(p.y - p.size * 1.6), p.size, p.size);
+        bgCtx.globalAlpha = alpha * 0.22;
+        bgCtx.fillRect(Math.round(p.x), Math.round(p.y - p.size * 3.2), p.size, p.size);
+      } else {
+        bgCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+      }
+      bgCtx.restore();
+    }
+  }
+
+  function triggerWordmarkFx(clientX, clientY) {
+    if (prefersReducedMotion || !wmGrid) return;
+    const mode = nextFxMode();
+    const wmRect = wmCanvas.getBoundingClientRect();
+    const heroRect = heroEl.getBoundingClientRect();
+    const scaleX = wmGrid.cssW / Math.max(1, wmRect.width);
+    const scaleY = wmGrid.cssH / Math.max(1, wmRect.height);
+    const localX = (clientX - wmRect.left) * scaleX - wmGrid.padPx;
+    const localY = (clientY - wmRect.top) * scaleY - wmGrid.padPx;
+    const originCol = Math.max(0, Math.min(wmGrid.totalCols, localX / wmCellSize));
+    const originRow = Math.max(0, Math.min(wmGrid.totalRows, localY / wmCellSize));
+
+    activeFx = {
+      mode,
+      startTime: performance.now() * 0.001,
+      duration: mode.duration,
+      originCol,
+      originRow,
+    };
+
+    spawnFxBurst(mode, clientX - heroRect.left, clientY - heroRect.top);
+
+    window.dispatchEvent(
+      new CustomEvent("wordmark-fx", {
+        detail: {
+          id: mode.id,
+          labelEn: mode.labelEn,
+          labelAr: mode.labelAr,
+        },
+      })
+    );
+  }
+
   function nextSpriteFromBag() {
     if (spriteBag.length === 0) {
       spriteBag = [...RAIN_SPRITES];
@@ -451,7 +707,6 @@ export function initHeroPixelSystem() {
     const spriteW = sprite.rows[0].length * pxSize;
     const spriteH = sprite.rows.length * pxSize;
     const x = pickNonOverlappingX(rainDrops, spriteW);
-    // Initial drops staggered softly so 2–3 are gently drifting right away
     const startY =
       initialStaggerIdx !== null
         ? 40 + initialStaggerIdx * ((heroH - 120) / MAX_DROPS) + Math.random() * 60
@@ -464,7 +719,7 @@ export function initHeroPixelSystem() {
       spriteH,
       x,
       y: startY,
-      speed: 34 + Math.random() * 24, // calm ambient drift (px/sec)
+      speed: 34 + Math.random() * 24,
       swayAmp: 4 + Math.random() * 7,
       swayFreq: 0.6 + Math.random() * 0.6,
       phase: Math.random() * Math.PI * 2,
@@ -491,7 +746,6 @@ export function initHeroPixelSystem() {
         continue;
       }
 
-      // Smooth fade-in at top and fade-out at bottom
       let alpha = d.baseAlpha;
       if (d.y < 90) {
         alpha *= Math.max(0, (d.y + d.spriteH) / (90 + d.spriteH));
@@ -517,12 +771,7 @@ export function initHeroPixelSystem() {
           const color = SPRITE_COLORS[code];
           if (!color) continue;
           bgCtx.fillStyle = color;
-          bgCtx.fillRect(
-            drawX + c * d.pxSize,
-            drawY + r * d.pxSize,
-            d.pxSize,
-            d.pxSize
-          );
+          bgCtx.fillRect(drawX + c * d.pxSize, drawY + r * d.pxSize, d.pxSize, d.pxSize);
         }
       }
       bgCtx.restore();
@@ -607,15 +856,216 @@ export function initHeroPixelSystem() {
     wmGrid = buildWordmarkGrid(lines, 2, isNarrow ? 3 : 4);
     wmCellSize = Math.max(3, Math.floor(availW / wmGrid.totalCols));
 
-    const cssW = wmGrid.totalCols * wmCellSize;
-    const cssH = wmGrid.totalRows * wmCellSize;
+    // Add 3-cell visual padding around wordmark inside canvas so glitch/shatter/wave never clips!
+    const padPx = wmCellSize * 3;
+    const cssW = wmGrid.totalCols * wmCellSize + padPx * 2;
+    const cssH = wmGrid.totalRows * wmCellSize + padPx * 2;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    wmCanvas.style.width = `${cssW}px`;
-    wmCanvas.style.height = `${cssH}px`;
+    wmCanvas.style.width = `${Math.min(availW, cssW)}px`;
+    wmCanvas.style.height = "auto";
     wmCanvas.width = Math.floor(cssW * dpr);
     wmCanvas.height = Math.floor(cssH * dpr);
     wmCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    wmGrid.padPx = padPx;
+    wmGrid.cssW = cssW;
+    wmGrid.cssH = cssH;
+  }
+
+  function drawWordmark(timeSec) {
+    if (!wmGrid) return;
+    const { cells, totalCols, totalRows, padPx, cssW, cssH } = wmGrid;
+    wmCtx.clearRect(0, 0, cssW, cssH);
+
+    // Check active click FX progress
+    let fx = activeFx;
+    let t = 0;
+    if (fx) {
+      t = (timeSec - fx.startTime) / fx.duration;
+      if (t >= 1) {
+        activeFx = null;
+        fx = null;
+      }
+    }
+
+    // Envelope: smooth ramp up, hold, smooth settle back to 0 at end
+    const env = fx ? Math.sin(Math.min(1, t) * Math.PI) : 0;
+
+    if (fx && fx.mode.id === "cyberpunk") {
+      // CYBERPUNK: Chromatic aberration split + horizontal scanline glitch tears + acid yellow sparks
+      const glitchPulse = Math.sin(timeSec * 38) > 0.25 ? 1 : 0.35;
+      const splitPx = wmCellSize * (1.25 * env * glitchPulse);
+
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        // Horizontal row-strip glitch tear
+        const stripHash = Math.sin(Math.floor(cell.y / 2) * 19.7 + Math.floor(timeSec * 18) * 7.3);
+        const tearX = stripHash > 0.76 ? (stripHash - 0.76) * 14 * wmCellSize * env : 0;
+        const px = padPx + cell.x * wmCellSize + tearX;
+        const py = padPx + cell.y * wmCellSize;
+
+        // Magenta left ghost + Cyan right ghost
+        wmCtx.globalAlpha = 0.65 * env;
+        wmCtx.fillStyle = "#ff2a85";
+        wmCtx.fillRect(px - splitPx, py, wmCellSize + 0.3, wmCellSize + 0.3);
+
+        wmCtx.fillStyle = "#00f5ff";
+        wmCtx.fillRect(px + splitPx, py, wmCellSize + 0.3, wmCellSize + 0.3);
+
+        // Main pixel with occasional cyber yellow/white surge
+        wmCtx.globalAlpha = 1;
+        const surge = Math.sin(cell.x * 0.5 + timeSec * 28 + cell.seed * 12) > 0.91;
+        wmCtx.fillStyle = surge && env > 0.3 ? "#fcee0a" : palette.bands[cell.band];
+        wmCtx.fillRect(px, py, wmCellSize + 0.3, wmCellSize + 0.3);
+      }
+      wmCtx.globalAlpha = 1;
+      return;
+    }
+
+    if (fx && fx.mode.id === "cosmic") {
+      // COSMIC: Nebula starlight palette + radial gravitational ripple & orbital float
+      const waveRadius = t * (totalCols * 1.15);
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const dx = cell.x - fx.originCol;
+        const dy = cell.y - fx.originRow;
+        const dist = Math.hypot(dx, dy);
+        const ringHit = Math.max(0, 1 - Math.abs(dist - waveRadius) / 14);
+
+        const orbitAmp = wmCellSize * 1.55 * env * (0.4 + 0.6 * ringHit);
+        const ox = Math.cos(timeSec * 4.5 + cell.angle) * orbitAmp;
+        const oy = Math.sin(timeSec * 4.5 + cell.angle) * orbitAmp;
+
+        const px = padPx + cell.x * wmCellSize + ox;
+        const py = padPx + cell.y * wmCellSize + oy;
+
+        const twinkle = Math.sin(timeSec * 16 + cell.seed * 30) > 0.82;
+        const blendBand = (cell.band + Math.floor(timeSec * 4 + dist * 0.08)) % 5;
+        wmCtx.fillStyle =
+          twinkle || ringHit > 0.6
+            ? "#fff7ff"
+            : t > 0.8
+            ? palette.bands[cell.band]
+            : COSMIC_BANDS[blendBand];
+        wmCtx.fillRect(px, py, wmCellSize + 0.3, wmCellSize + 0.3);
+      }
+      return;
+    }
+
+    if (fx && fx.mode.id === "hacker") {
+      // HACKER: Matrix green scramble & column-by-column decrypt back to HIMSS azure
+      const decryptFront = t * (totalCols + 28) - 10;
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const px = padPx + cell.x * wmCellSize;
+        const py = padPx + cell.y * wmCellSize;
+
+        if (t < 0.38) {
+          // Phase 1: Matrix green cascade & digital flicker
+          const flicker = Math.sin(timeSec * 42 + cell.x * 1.7 + cell.y * 3.1) > -0.35;
+          if (!flicker) continue;
+          const dropShift = Math.floor(Math.sin(timeSec * 14 + cell.x * 0.7) * 1.2) * wmCellSize;
+          wmCtx.fillStyle = HACKER_BANDS[cell.band];
+          wmCtx.fillRect(px, py + dropShift, wmCellSize + 0.3, wmCellSize + 0.3);
+        } else {
+          // Phase 2: Left-to-right decrypt scanner locking pixels back into azure
+          const lockProgress = (t - 0.38) / 0.62;
+          const scanCol = lockProgress * (totalCols + 16) - 6;
+          if (Math.abs(cell.x - scanCol) < 3) {
+            wmCtx.fillStyle = "#ecfdf5"; // bright white-green decrypt laser
+          } else if (cell.x < scanCol) {
+            wmCtx.fillStyle = palette.bands[cell.band]; // decrypted!
+          } else {
+            const bitOn = Math.sin(timeSec * 36 + cell.seed * 50) > -0.25;
+            if (!bitOn) continue;
+            wmCtx.fillStyle = HACKER_BANDS[(cell.band + Math.floor(timeSec * 10 + cell.x)) % 5];
+          }
+          wmCtx.fillRect(px, py, wmCellSize + 0.3, wmCellSize + 0.3);
+        }
+      }
+      // Subtle vertical decrypt scan bar during phase 2
+      if (t >= 0.38 && t < 0.96) {
+        const scanCol = ((t - 0.38) / 0.62) * (totalCols + 16) - 6;
+        const barX = padPx + scanCol * wmCellSize;
+        wmCtx.save();
+        wmCtx.fillStyle = "rgba(134, 239, 172, 0.22)";
+        wmCtx.fillRect(barX - wmCellSize, padPx * 0.4, wmCellSize * 2.5, totalRows * wmCellSize + padPx * 1.2);
+        wmCtx.restore();
+      }
+      return;
+    }
+
+    if (fx && fx.mode.id === "emp") {
+      // EMP SHATTER: Radial explosion from click point then magnetic pixel reassembly
+      const blast = Math.pow(Math.sin(t * Math.PI), 1.35);
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const dx = cell.x - fx.originCol;
+        const dy = cell.y - fx.originRow;
+        const dist = Math.max(1, Math.hypot(dx, dy));
+        const power = (16 / (dist + 6) + 0.35) * (0.65 + cell.seed * 0.9);
+        const push = blast * wmCellSize * 3.8 * power;
+
+        const px = padPx + cell.x * wmCellSize + (dx / dist) * push;
+        const py = padPx + cell.y * wmCellSize + (dy / dist) * push;
+
+        if (blast > 0.65 && cell.seed > 0.65) {
+          wmCtx.fillStyle = "#e0f4ff";
+        } else if (blast > 0.35 && cell.seed < 0.3) {
+          wmCtx.fillStyle = "#818cf8";
+        } else {
+          wmCtx.fillStyle = palette.bands[Math.max(0, cell.band - (blast > 0.4 ? 1 : 0))];
+        }
+        wmCtx.fillRect(px, py, wmCellSize + 0.3, wmCellSize + 0.3);
+      }
+      return;
+    }
+
+    if (fx && fx.mode.id === "synthwave") {
+      // SYNTHWAVE: Diagonal neon plasma wave + vertical pixel sine dance + laser sweep
+      const sweepCol = t * (totalCols + 24) - 12;
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const waveY = Math.sin(cell.x * 0.22 - timeSec * 11) * wmCellSize * 1.4 * env;
+        const px = padPx + cell.x * wmCellSize;
+        const py = padPx + cell.y * wmCellSize + waveY;
+
+        const plasmaIdx = Math.abs(Math.floor(cell.band + Math.sin(cell.x * 0.12 - timeSec * 6) * 2.2)) % 5;
+        const nearLaser = Math.abs(cell.x - sweepCol) < 3.2;
+        wmCtx.fillStyle = nearLaser
+          ? "#fff0f6"
+          : t > 0.82
+          ? palette.bands[cell.band]
+          : SYNTH_BANDS[plasmaIdx];
+        wmCtx.fillRect(px, py, wmCellSize + 0.3, wmCellSize + 0.3);
+      }
+      return;
+    }
+
+    // DEFAULT IDLE STATE: 5-Band HIMSS Gradient + Hover Shimmer + Gentle Periodic Sheen
+    for (let i = 0; i < cells.length; i++) {
+      const cell = cells[i];
+      const px = padPx + cell.x * wmCellSize;
+      const py = padPx + cell.y * wmCellSize;
+      let band = cell.band;
+
+      if (wmMouse.active) {
+        const dx = px + wmCellSize * 0.5 - wmMouse.x;
+        const dy = py + wmCellSize * 0.5 - wmMouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < wmCellSize * 7) {
+          band = Math.max(0, band - (dist < wmCellSize * 3.5 ? 2 : 1));
+        }
+      } else if (!prefersReducedMotion) {
+        const sweepPos = ((timeSec * 22) % (totalCols + 45)) - 20;
+        if (Math.abs(cell.x - sweepPos) < 2.2) {
+          band = Math.max(0, band - 1);
+        }
+      }
+
+      wmCtx.fillStyle = palette.bands[band];
+      wmCtx.fillRect(px, py, wmCellSize + 0.3, wmCellSize + 0.3);
+    }
   }
 
   let lastTimeSec = performance.now() * 0.001;
@@ -624,7 +1074,7 @@ export function initHeroPixelSystem() {
     const dt = Math.min(0.05, Math.max(0, timeSec - lastTimeSec));
     lastTimeSec = timeSec;
 
-    // 1. Draw Background Pixel Field
+    // 1. Background Pixel Field
     bgCtx.clearRect(0, 0, heroW, heroH);
 
     for (let i = 0; i < bgCells.length; i++) {
@@ -655,39 +1105,14 @@ export function initHeroPixelSystem() {
       bgCtx.fillRect(cell.x, cell.y, bgPixel, bgPixel);
     }
 
-    // 2. Draw Subtle Falling Healthcare & AI/IT Pixel-Art Rain (behind wordmark)
+    // 2. Ambient Healthcare & AI Pixel-Art Rain (2–3 items at a time)
     drawRain(dt, timeSec);
 
-    // 3. Draw 5-Band Gradient Pixel-Art Wordmark
-    if (wmGrid) {
-      const cssW = wmGrid.totalCols * wmCellSize;
-      const cssH = wmGrid.totalRows * wmCellSize;
-      wmCtx.clearRect(0, 0, cssW, cssH);
+    // 3. Click Animation Burst Particles & Shockwave Rings
+    drawFxParticles(dt, timeSec);
 
-      for (let i = 0; i < wmGrid.cells.length; i++) {
-        const cell = wmGrid.cells[i];
-        const px = cell.x * wmCellSize;
-        const py = cell.y * wmCellSize;
-        let band = cell.band;
-
-        if (wmMouse.active) {
-          const dx = px + wmCellSize * 0.5 - wmMouse.x;
-          const dy = py + wmCellSize * 0.5 - wmMouse.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < wmCellSize * 7) {
-            band = Math.max(0, band - (dist < wmCellSize * 3.5 ? 2 : 1));
-          }
-        } else if (!prefersReducedMotion) {
-          const sweepPos = ((timeSec * 22) % (wmGrid.totalCols + 45)) - 20;
-          if (Math.abs(cell.x - sweepPos) < 2.2) {
-            band = Math.max(0, band - 1);
-          }
-        }
-
-        wmCtx.fillStyle = palette.bands[band];
-        wmCtx.fillRect(px, py, wmCellSize + 0.3, wmCellSize + 0.3);
-      }
-    }
+    // 4. Pixel-Art Name Wordmark (Idle or Active Click Animation)
+    drawWordmark(timeSec);
   }
 
   heroEl.addEventListener("pointermove", (e) => {
@@ -703,13 +1128,20 @@ export function initHeroPixelSystem() {
 
   wmCanvas.addEventListener("pointermove", (e) => {
     const rect = wmCanvas.getBoundingClientRect();
-    wmMouse.x = e.clientX - rect.left;
-    wmMouse.y = e.clientY - rect.top;
+    const scaleX = wmGrid ? wmGrid.cssW / Math.max(1, rect.width) : 1;
+    const scaleY = wmGrid ? wmGrid.cssH / Math.max(1, rect.height) : 1;
+    wmMouse.x = (e.clientX - rect.left) * scaleX;
+    wmMouse.y = (e.clientY - rect.top) * scaleY;
     wmMouse.active = true;
   });
 
   wmCanvas.addEventListener("pointerleave", () => {
     wmMouse.active = false;
+  });
+
+  // Trigger a new animation every time the user clicks the pixel-art name!
+  wmCanvas.addEventListener("click", (e) => {
+    triggerWordmarkFx(e.clientX, e.clientY);
   });
 
   let resizeTimer = null;

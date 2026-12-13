@@ -20,6 +20,12 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Hero Pixel Field & Wordmark ---------- */
   initHeroPixelSystem();
 
+  window.addEventListener("wordmark-fx", (e) => {
+    const detail = e.detail || {};
+    const label = currentLang === "ar" ? detail.labelAr : detail.labelEn;
+    if (label) showToast(label);
+  });
+
   /* ---------- Bilingual Engine (EN / AR) ---------- */
   const i18nNodes = Array.from(document.querySelectorAll("[data-i18n], [data-i18n-html]"));
   const EN_CACHE = new Map();
