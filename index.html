@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ripp3rd0c — Mohamed Tarek El-Tantawy</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Mohamed Tarek El-Tantawy (CPHIMS) — Project Implementation Lead &amp; Business Analyst focused on Enterprise HIS delivery and end-to-end EMR implementations."
+  />
+
+  <!-- HIMSS Navy & Azure Pixel Frame SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%2307101f'/%3E%3Cpath fill='%2338bdf8' fill-rule='evenodd' d='M2 2h20v20H2V2zm2 2v16h16V4H4zm3 3h2v10H7V7zm8 0h2v10h-2V7zm-5 2h4v2h-4V9zm1 2h2v4h-2v-4z'/%3E%3C/svg%3E"
+  />
+
+  <!-- Geist (Headings) + JetBrains Mono (Body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======================== STICKY TOP BAR ======================== -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <div class="site-header__left">
+        <a href="#home" class="brand-mark" aria-label="Mohamed Tarek El-Tantawy Home">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" stroke="currentColor" stroke-width="1.8" />
+            <path d="M6 17V7h2l3 4 3-4h2v10h-2v-6.5l-3 3.8-3-3.8V17H6z" fill="currentColor" />
+          </svg>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#recommendations">Recommendations</a>
+          <a href="#skills">Skills</a>
+          <a href="#credentials">Credentials</a>
+        </nav>
+      </div>
+
+      <div class="site-header__right">
+        <a
+          href="https://github.com/m0tarkus"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-btn"
+          aria-label="GitHub profile"
+          title="github.com/m0tarkus"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+
+        <a
+          href="https://linkedin.com/in/m-tt"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-btn"
+          aria-label="LinkedIn profile"
+          title="linkedin.com/in/m-tt"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+        </a>
+
+        <a href="#contact" class="btn btn--primary btn--sm">Contact</a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#figures">Impact</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#recommendations">Recommendations</a>
+    <a href="#skills">Skills</a>
+    <a href="#shell">Shell</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- ======================== HERO SECTION ======================== -->
+    <section class="hero" id="home">
+      <canvas class="hero__canvas" id="hero-field-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero__content">
+        <!-- 5-Band Pixel-Art Wordmark: Mohamed Tarek El-Tantawy -->
+        <div class="hero__wordmark-wrap" title="Hover over the pixel wordmark">
+          <h1 class="sr-only">Mohamed Tarek El-Tantawy</h1>
+          <canvas
+            class="hero__wordmark-canvas"
+            id="hero-wordmark-canvas"
+            role="img"
+            aria-label="Mohamed Tarek El-Tantawy pixel art wordmark"
+          ></canvas>
+        </div>
+
+        <p class="hero__tagline">
+          Healthcare IT, EMR Implementation &amp; Business Analysis
+          <span class="hero__tagline-muted">&middot; CPHIMS</span>
+        </p>
+
+        <p class="hero__subtitle">
+          Enterprise HIS delivery &mdash; shipping complex systems end-to-end.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="1" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>Get in touch</span>
+          </a>
+          <a href="#projects" class="btn btn--secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>See my work</span>
+          </a>
+        </div>
+
+        <div class="hero__meta-strip">
+          <span class="hero__meta-item"><span class="hero__meta-dot"></span>Giza, Egypt</span>
+          <span class="hero__meta-item"><span class="hero__meta-dot"></span>Health-Insights</span>
+          <span class="hero__meta-item"><span class="hero__meta-dot"></span>CPHIMS Certified</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ABOUT SECTION ======================== -->
+    <section class="section section--bg" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <h2 class="typed-heading">
+              <span id="about-typed-text">Enterprise HIS delivery, end-to-end</span><span class="typed-caret" aria-hidden="true"></span>
+            </h2>
+
+            <p class="about-lead">
+              <strong>CPHIMS</strong>-certified EMR Implementation Lead &amp; Business Analyst with
+              3+ years of HIS vendor experience and a clinical pharmacy background.
+            </p>
+
+            <ul class="about-points">
+              <li><strong>EMR Rollouts:</strong> UNRWA New EMR across Jordan, West Bank, Lebanon, Syria, and Gaza.</li>
+              <li><strong>Business Analysis:</strong> Requirements gathering, BRDs/Specs, BPMN 2.0, UAT, and training.</li>
+              <li><strong>Technical Execution:</strong> SQL Server, REST APIs, HL7/DICOM/SNOMED CT, and AI workflows.</li>
+            </ul>
+          </div>
+
+          <aside class="ring-card portrait-card" aria-label="Mohamed Tarek El-Tantawy portrait">
+            <div class="portrait-card__stage">
+              <span class="portrait-card__tag">CPHIMS &middot; Giza, EG</span>
+              <img
+                src="assets/mohamed-profile.jpg"
+                alt="Pixel-art profile portrait of Mohamed Tarek El-Tantawy"
+                class="portrait-card__img"
+                width="768"
+                height="1024"
+              />
+            </div>
+            <div class="portrait-card__footer">
+              <div class="profile-chip">
+                <div>
+                  <div class="profile-chip__name">Mohamed Tarek El-Tantawy</div>
+                  <div class="profile-chip__role">Implementation Lead &amp; BA &middot; Health-Insights</div>
+                </div>
+              </div>
+              <a
+                href="https://linkedin.com/in/m-tt"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="accent-link"
+                aria-label="Open LinkedIn profile"
+              >
+                LinkedIn &rarr;
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== IMPACT BY THE NUMBERS ======================== -->
+    <section class="section section--deep" id="figures">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 class="section-title">Impact by the numbers</h2>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="ring-card ring-card--hover metric-card">
+            <svg class="metric-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <div class="metric-card__value">5 Field Offices</div>
+            <p class="metric-card__label">Jordan, West Bank, Lebanon, Syria &amp; Gaza</p>
+            <div class="metric-card__link">
+              <a href="#projects" class="accent-link">UNRWA EMR rollout &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ring-card ring-card--hover metric-card">
+            <svg class="metric-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 12h18M12 3v18" />
+            </svg>
+            <div class="metric-card__value">3+ Years</div>
+            <p class="metric-card__label">HIS vendor experience &middot; BA to Implementation Lead</p>
+            <div class="metric-card__link">
+              <a href="#experience" class="accent-link">Experience &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ring-card ring-card--hover metric-card">
+            <svg class="metric-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 15l-2 5 2-1 2 1-2-5z" />
+              <circle cx="12" cy="9" r="6" />
+            </svg>
+            <div class="metric-card__value">4 Certs &middot; 3.6 GPA</div>
+            <p class="metric-card__label">CPHIMS, DataCamp SQL, MITx 6.431x &amp; SNOMED CT</p>
+            <div class="metric-card__link">
+              <a href="#credentials" class="accent-link">Credentials &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== EXPERIENCE SECTION ======================== -->
+    <section class="section section--bg" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 class="section-title">Experience</h2>
+          </div>
+          <a href="#projects" class="inline-link">Selected deployments &rarr;</a>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter experience by domain">
+          <button type="button" class="filter-btn is-active" data-exp-filter="all">All Roles (5)</button>
+          <button type="button" class="filter-btn" data-exp-filter="healthcare-it">Healthcare IT &amp; EMR (2)</button>
+          <button type="button" class="filter-btn" data-exp-filter="support">Technical Support (2)</button>
+          <button type="button" class="filter-btn" data-exp-filter="clinical">Clinical &amp; Pharma (2)</button>
+        </div>
+
+        <div class="experience-list">
+          <!-- Role 1 -->
+          <article class="exp-item" data-category="healthcare-it">
+            <div class="exp-meta">
+              <span class="exp-period">Sep 2025 &ndash; Present</span>
+              <h3 class="exp-company">Health-Insights</h3>
+              <span class="exp-location">Hybrid</span>
+              <span class="exp-badge">Current Role</span>
+            </div>
+            <div class="exp-body">
+              <h4 class="exp-body__role">Project Implementation Lead &amp; Business Analyst</h4>
+              <ul class="exp-bullets">
+                <li>Lead implementation for the UNRWA New EMR across Jordan, West Bank, Lebanon, Syria, and Gaza.</li>
+                <li>Bridge UNRWA stakeholders and vendor teams, driving requirements and resolving cross-functional issues.</li>
+                <li>Coordinate EMR business analysts; standardize requirements, documentation, UAT, and defect management.</li>
+                <li>Partner with the Project Manager on deliverables, risk tracking, and workstream alignment.</li>
+                <li>Run UAT sessions and coordinate functional/technical integrations for end-to-end workflows.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="exp-item" data-category="healthcare-it support">
+            <div class="exp-meta">
+              <span class="exp-period">Nov 2023 &ndash; Aug 2025</span>
+              <h3 class="exp-company">Health-Insights</h3>
+              <span class="exp-location">Hybrid</span>
+              <span class="exp-badge">HIS &middot; Pharmacy Module</span>
+            </div>
+            <div class="exp-body">
+              <h4 class="exp-body__role">Application Support Specialist (Pharmacy Module) / Business Analyst</h4>
+              <ul class="exp-bullets">
+                <li>Supported the HIS Pharmacy module, troubleshooting production issues for pharmacists and clinicians.</li>
+                <li>Gathered clinical and pharmacy requirements, translating operational workflows into system enhancements.</li>
+                <li>Contributed across the SDLC: requirements analysis, validation, issue tracking, and post-launch support.</li>
+                <li>Executed Pharmacy module UAT, defect tracking, and user/technical documentation.</li>
+                <li>Built client-specific SQL and Crystal Reports solutions for pharmacy and hospital management.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="exp-item" data-category="support">
+            <div class="exp-meta">
+              <span class="exp-period">Oct 2022 &ndash; Nov 2023</span>
+              <h3 class="exp-company">Foodhub UK</h3>
+              <span class="exp-location">SmartVillage &ndash; Hybrid</span>
+              <span class="exp-badge">L1 / L2 Support</span>
+            </div>
+            <div class="exp-body">
+              <h4 class="exp-body__role">Application Support Specialist</h4>
+              <ul class="exp-bullets">
+                <li>Delivered L1/L2 support across Takeaway Web, Mobile apps, POS systems, and Self-Ordering Kiosks.</li>
+                <li>Diagnosed and resolved software incidents on customer-facing ordering platforms.</li>
+                <li>Escalated and resolved complex defects alongside internal App and Web engineering teams.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 4 -->
+          <article class="exp-item" data-category="clinical">
+            <div class="exp-meta">
+              <span class="exp-period">July 2021 &ndash; Oct 2022</span>
+              <h3 class="exp-company">Parkville Pharmaceuticals</h3>
+              <span class="exp-location">Egypt</span>
+              <span class="exp-badge">Commercial Pharma</span>
+            </div>
+            <div class="exp-body">
+              <h4 class="exp-body__role">Medical Sales Representative</h4>
+              <ul class="exp-bullets">
+                <li>Promoted the Sulfax suite and Enera Collagen sachets to clinicians around patient treatment needs.</li>
+                <li>Built physician relationships driving prescription growth and market penetration.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 5 -->
+          <article class="exp-item" data-category="clinical">
+            <div class="exp-meta">
+              <span class="exp-period">May 2018 &ndash; Jun 2021</span>
+              <h3 class="exp-company">Desouky Pharmacy</h3>
+              <span class="exp-location">Egypt</span>
+              <span class="exp-badge">Clinical Foundation</span>
+            </div>
+            <div class="exp-body">
+              <h4 class="exp-body__role">Retail Pharmacist</h4>
+              <ul class="exp-bullets">
+                <li>Dispensed prescriptions accurately and safely while building customer trust.</li>
+                <li>Managed controlled medications, inventory, and monthly stock takes, lifting shift sales within 3 months.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== PROJECTS SECTION ======================== -->
+    <section class="section section--deep" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 class="section-title">Selected projects</h2>
+          </div>
+          <a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer" class="inline-link">
+            github.com/m0tarkus &rarr;
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="ring-card ring-card--hover project-card project-card--featured">
+            <div class="project-preview" aria-hidden="true">
+              <div class="project-preview__bar">
+                <span>emr-rollout // unrwa-new-emr</span>
+                <span class="project-preview__status">ACTIVE</span>
+              </div>
+              <div class="project-preview__code">
+                <div class="code-line"><span class="code-key">scope    :</span><span class="code-val">Jordan &middot; West Bank &middot; Lebanon &middot; Syria &middot; Gaza</span></div>
+                <div class="code-line"><span class="code-key">streams  :</span><span class="code-val">Requirements &middot; BRD/Specs &middot; UAT &middot; Automation</span></div>
+                <div class="code-line"><span class="code-key">role     :</span><span class="code-ok">Project Implementation Lead &amp; BA</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 84%"></div></div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <h3 class="project-card__title">UNRWA EMR Implementation (Jordan)</h3>
+                <span class="project-card__date">Sep 2025 &ndash; Present</span>
+              </div>
+              <p class="project-card__desc">
+                Cross-functional coordination, requirements gathering, and workflow automation for a UN EMR rollout.
+              </p>
+              <div class="project-card__tags">
+                <span class="tag">EMR</span>
+                <span class="tag">BPMN 2.0</span>
+                <span class="tag">UAT</span>
+                <span class="tag">Azure DevOps</span>
+                <span class="tag">HL7</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="ring-card ring-card--hover project-card">
+            <div class="project-preview" aria-hidden="true">
+              <div class="project-preview__bar">
+                <span>sql-ops // nci-egypt</span>
+                <span class="project-preview__status">VERIFIED</span>
+              </div>
+              <div class="project-preview__code">
+                <div class="code-line"><span class="code-key">target   :</span><span class="code-val">National Cancer Institute</span></div>
+                <div class="code-line"><span class="code-key">integrity:</span><span class="code-ok">100% validated</span></div>
+                <div class="code-line"><span class="code-key">downtime :</span><span class="code-val">minimal cutover</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <h3 class="project-card__title">NCI Egypt DB Migration &amp; Upgrades</h3>
+                <span class="project-card__date">Jun &ndash; Jul 2025</span>
+              </div>
+              <p class="project-card__desc">
+                Database migration and HIS upgrades with verified data integrity and minimal downtime.
+              </p>
+              <div class="project-card__tags">
+                <span class="tag">MS SQL Server</span>
+                <span class="tag">Migration</span>
+                <span class="tag">Data Integrity</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="ring-card ring-card--hover project-card">
+            <div class="project-preview" aria-hidden="true">
+              <div class="project-preview__bar">
+                <span>go-live // egypt-air-hospital</span>
+                <span class="project-preview__status">SHIPPED</span>
+              </div>
+              <div class="project-preview__code">
+                <div class="code-line"><span class="code-key">module   :</span><span class="code-val">HIS Pharmacy Module</span></div>
+                <div class="code-line"><span class="code-key">training :</span><span class="code-ok">pharmacists &amp; clinicians</span></div>
+                <div class="code-line"><span class="code-key">support  :</span><span class="code-val">post-launch stabilization</span></div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <h3 class="project-card__title">Egypt Air Hospital Pharmacy Go-Live</h3>
+                <span class="project-card__date">Jan &ndash; Mar 2025</span>
+              </div>
+              <p class="project-card__desc">
+                Directed pharmacy module go-live, end-user training, and post-launch technical support.
+              </p>
+              <div class="project-card__tags">
+                <span class="tag">Go-Live Lead</span>
+                <span class="tag">Pharmacy HIS</span>
+                <span class="tag">Training</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="ring-card ring-card--hover project-card">
+            <div class="project-preview" aria-hidden="true">
+              <div class="project-preview__bar">
+                <span>reporting // state-univ-hospitals</span>
+                <span class="project-preview__status">PRODUCTION</span>
+              </div>
+              <div class="project-preview__code">
+                <div class="code-line"><span class="code-key">engine   :</span><span class="code-val">Crystal Reports + T-SQL</span></div>
+                <div class="code-line"><span class="code-key">focus    :</span><span class="code-ok">custom reporting &amp; RCA</span></div>
+                <div class="code-line"><span class="code-key">sla      :</span><span class="code-val">ongoing system support</span></div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <h3 class="project-card__title">Egyptian State University Hospitals</h3>
+                <span class="project-card__date">Jul 2024 &ndash; Jul 2025</span>
+              </div>
+              <p class="project-card__desc">
+                Ongoing HIS support, custom SQL/Crystal Reports solutions, and workflow troubleshooting.
+              </p>
+              <div class="project-card__tags">
+                <span class="tag">SQL</span>
+                <span class="tag">Crystal Reports</span>
+                <span class="tag">RCA</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="ring-card ring-card--hover project-card">
+            <div class="project-preview" aria-hidden="true">
+              <div class="project-preview__bar">
+                <span>webapp // pharmacy-docs</span>
+                <span class="project-preview__status">LIVE</span>
+              </div>
+              <div class="project-preview__code">
+                <div class="code-line"><span class="code-key">arch     :</span><span class="code-val">Full-Stack Static Docs</span></div>
+                <div class="code-line"><span class="code-key">security :</span><span class="code-ok">authenticated access</span></div>
+                <div class="code-line"><span class="code-key">purpose  :</span><span class="code-val">Pharmacy HIS docs</span></div>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <h3 class="project-card__title">Pharmacy Application Documentation Web App</h3>
+                <span class="project-card__date">Jan 2025 &ndash; Present</span>
+              </div>
+              <p class="project-card__desc">
+                Full-stack static documentation site with secure user authentication for Pharmacy HIS guides.
+              </p>
+              <div class="project-card__tags">
+                <span class="tag">Web App</span>
+                <span class="tag">Auth</span>
+                <span class="tag">Documentation</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== RECOMMENDATIONS SECTION (LinkedIn Verified) ======================== -->
+    <section class="section section--bg" id="recommendations">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 class="section-title">Recommendations</h2>
+            <p class="section-subtitle">What colleagues and partners wrote on LinkedIn.</p>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/m-tt/details/recommendations/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-link"
+          >
+            More on LinkedIn &rarr;
+          </a>
+        </div>
+
+        <div class="recs-grid">
+          <!-- Rec 1: Hassan Aboulhamayed -->
+          <article class="ring-card ring-card--hover rec-card">
+            <div class="rec-card__head">
+              <div class="rec-card__author">
+                <div class="rec-avatar" aria-hidden="true">HA</div>
+                <div>
+                  <div class="rec-card__name">Hassan Aboulhamayed</div>
+                  <div class="rec-card__role">Application Specialist @ Health-Insights</div>
+                </div>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/hassan-aboulhamayed-6b4b62216/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rec-card__li"
+                aria-label="Hassan Aboulhamayed on LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+
+            <div>
+              <p class="rec-card__quote">
+                &ldquo;Mohamed consistently impressed me with his curiosity, innovative thinking, and exceptional
+                attention to detail. He took the initiative to develop backend documentation for the Pharmacy Module
+                and successfully managed a project for UNRWA, coordinating effectively between their team, our
+                technical leads, and product owners.&rdquo;
+              </p>
+              <div class="rec-card__extra">
+                <p>
+                  I had the pleasure of working alongside Mohamed as an Application Specialist within the Pharmacy
+                  Module at Health-Insights. If there&rsquo;s one thing you can always count on with Mohamed,
+                  it&rsquo;s that he will ask &ldquo;Why?&rdquo; and probably keep asking until he fully understands
+                  how things work and how they can be improved!
+                </p>
+                <p>
+                  Mohamed is a proactive, resourceful, and dedicated professional who combines technical understanding
+                  with a genuine passion for learning and problem-solving. I highly recommend him to any team looking
+                  for someone who takes ownership and always looks for ways to make things better.
+                </p>
+              </div>
+            </div>
+
+            <div class="rec-card__foot">
+              <span>Dec 5, 2026 &middot; Same team</span>
+              <button type="button" class="rec-toggle" data-rec-toggle aria-expanded="false">Read full &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Rec 2: Ahmed Emad -->
+          <article class="ring-card ring-card--hover rec-card">
+            <div class="rec-card__head">
+              <div class="rec-card__author">
+                <div class="rec-avatar" aria-hidden="true">AE</div>
+                <div>
+                  <div class="rec-card__name">Ahmed Emad</div>
+                  <div class="rec-card__role">Health Informatics Consultant @ Health-Insights</div>
+                </div>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/ahmedemadezzat/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rec-card__li"
+                aria-label="Ahmed Emad on LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+
+            <div>
+              <p class="rec-card__quote">
+                &ldquo;Mohamed is a valuable addition to any team. He has a genuine ability to innovate and
+                continuously improve the way things are done, rather than simply focusing on completing his
+                assigned tasks.&rdquo;
+              </p>
+              <div class="rec-card__extra">
+                <p>
+                  He is always driven to achieve more and strive for better, while remaining open to feedback and
+                  eager to learn from everyone around him.
+                </p>
+                <p>
+                  Beyond his professional capabilities, Mohamed has a calm, friendly, and approachable personality,
+                  and is always cooperative and supportive of his colleagues. It has been a pleasure working with him,
+                  and I highly recommend him.
+                </p>
+              </div>
+            </div>
+
+            <div class="rec-card__foot">
+              <span>Dec 8, 2026 &middot; Same team</span>
+              <button type="button" class="rec-toggle" data-rec-toggle aria-expanded="false">Read full &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Rec 3: Gamal Adel -->
+          <article class="ring-card ring-card--hover rec-card">
+            <div class="rec-card__head">
+              <div class="rec-card__author">
+                <div class="rec-avatar" aria-hidden="true">GA</div>
+                <div>
+                  <div class="rec-card__name">Gamal Adel</div>
+                  <div class="rec-card__role">EMR Implementation Specialist &middot; Healthcare Data Analyst</div>
+                </div>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/gamal-zawam/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rec-card__li"
+                aria-label="Gamal Adel on LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+
+            <div>
+              <p class="rec-card__quote">
+                &ldquo;What makes Mohamed stand out is his ability to look at things from a different perspective.
+                He brings fresh ideas, challenges the usual way of thinking, and helps the team see things more
+                clearly and find better solutions.&rdquo;
+              </p>
+              <div class="rec-card__extra">
+                <p>
+                  Working with Mohamed has been a genuinely great experience. Mohamed is always willing to help anyone
+                  who needs support, share his knowledge, and make sure no one is left struggling with a problem. This
+                  creates a sense of confidence and trust within the team, knowing that you can always count on him.
+                </p>
+                <p>
+                  I&rsquo;m truly glad I had the opportunity to work alongside him, and I highly recommend Mohamed to
+                  any team looking for someone who combines technical knowledge, collaboration, a supportive attitude,
+                  and a genuine team spirit.
+                </p>
+              </div>
+            </div>
+
+            <div class="rec-card__foot">
+              <span>Dec 8, 2026 &middot; Same team</span>
+              <button type="button" class="rec-toggle" data-rec-toggle aria-expanded="false">Read full &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Rec 4: Ahmed Mostafa Metwally -->
+          <article class="ring-card ring-card--hover rec-card">
+            <div class="rec-card__head">
+              <div class="rec-card__author">
+                <div class="rec-avatar" aria-hidden="true">AM</div>
+                <div>
+                  <div class="rec-card__name">Ahmed Mostafa Metwally</div>
+                  <div class="rec-card__role">Creative Problem-Solver &middot; Entrepreneurial Thinker</div>
+                </div>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/ahmed-mostafa-metwally-96bb07218/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rec-card__li"
+                aria-label="Ahmed Mostafa Metwally on LinkedIn"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+            </div>
+
+            <div>
+              <p class="rec-card__quote">
+                &ldquo;Your vision and intellect and your unique way to approach every challenge with integrity and
+                wisdom have always inspired me and motivated me to work alongside you. A natural leader and a voice
+                for people to follow.&rdquo;
+              </p>
+              <div class="rec-card__extra">
+                <p>
+                  It&rsquo;s an honor to receive these kind words from a man that I truly respect and admire. You&rsquo;re
+                  destined for greatness and success, believe these words my friend. One day the world will witness
+                  your huge impact. May our professional journeys reunite once more.
+                </p>
+              </div>
+            </div>
+
+            <div class="rec-card__foot">
+              <span>Apr 26, 2025 &middot; Cross-company</span>
+              <button type="button" class="rec-toggle" data-rec-toggle aria-expanded="false">Read full &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SKILLS SECTION ======================== -->
+    <section class="section section--deep" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 class="section-title">Skills &amp; stack</h2>
+          </div>
+        </div>
+
+        <!-- 3 Top Hairline Pillars -->
+        <div class="pillars-grid">
+          <div class="pillar">
+            <h3 class="pillar__title">Healthcare IT &amp; Integration</h3>
+            <div class="pillar__list">
+              <span class="skill-chip">EHR / EMR</span>
+              <span class="skill-chip">HIS Implementation</span>
+              <span class="skill-chip">HL7</span>
+              <span class="skill-chip">PACS / DICOM</span>
+              <span class="skill-chip">Mirth Connect</span>
+              <span class="skill-chip">SNOMED CT</span>
+              <span class="skill-chip">ASTM</span>
+              <span class="skill-chip">CDS</span>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <h3 class="pillar__title">Business Analysis &amp; Delivery</h3>
+            <div class="pillar__list">
+              <span class="skill-chip">Requirements</span>
+              <span class="skill-chip">Gap-Fit Analysis</span>
+              <span class="skill-chip">BPMN 2.0</span>
+              <span class="skill-chip">BRDs &amp; Specs</span>
+              <span class="skill-chip">UAT</span>
+              <span class="skill-chip">Azure DevOps</span>
+              <span class="skill-chip">Agile / Scrum</span>
+            </div>
+          </div>
+
+          <div class="pillar">
+            <h3 class="pillar__title">AI &amp; Agentic Workflows</h3>
+            <div class="pillar__list">
+              <span class="skill-chip">Google Gemini</span>
+              <span class="skill-chip">Google Antigravity</span>
+              <span class="skill-chip">Claude Code</span>
+              <span class="skill-chip">AI Agents</span>
+              <span class="skill-chip">RAG</span>
+              <span class="skill-chip">n8n</span>
+              <span class="skill-chip">ASD-STE100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Filterable Skills Matrix -->
+        <div class="filter-bar" role="tablist" aria-label="Filter skill groups">
+          <button type="button" class="filter-btn is-active" data-skill-filter="all">All Categories</button>
+          <button type="button" class="filter-btn" data-skill-filter="tech">Technical &amp; Infra</button>
+          <button type="button" class="filter-btn" data-skill-filter="health">Healthcare IT</button>
+          <button type="button" class="filter-btn" data-skill-filter="ba">Business Analysis</button>
+          <button type="button" class="filter-btn" data-skill-filter="ai">AI &amp; Agents</button>
+          <button type="button" class="filter-btn" data-skill-filter="ops">Monitoring &amp; PM</button>
+        </div>
+
+        <div class="skills-matrix">
+          <article class="ring-card skill-group-card" data-skill-cat="tech">
+            <div class="skill-group-card__head">
+              <h3 class="skill-group-card__title">Technical Skills &amp; Infrastructure</h3>
+              <span class="skill-group-card__count">22</span>
+            </div>
+            <div class="pillar__list">
+              <span class="skill-chip">Microsoft SQL Server</span>
+              <span class="skill-chip">SQL</span>
+              <span class="skill-chip">IIS</span>
+              <span class="skill-chip">Windows Server Admin</span>
+              <span class="skill-chip">Linux Administration</span>
+              <span class="skill-chip">Networking</span>
+              <span class="skill-chip">TCP/IP</span>
+              <span class="skill-chip">HTTP/HTTPS</span>
+              <span class="skill-chip">REST APIs</span>
+              <span class="skill-chip">API Testing</span>
+              <span class="skill-chip">Postman</span>
+              <span class="skill-chip">JSON</span>
+              <span class="skill-chip">XML</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">Bash</span>
+              <span class="skill-chip">PowerShell</span>
+              <span class="skill-chip">Scripting &amp; Automation</span>
+              <span class="skill-chip">Docker &amp; Containers</span>
+              <span class="skill-chip">VMware ESXi/vSphere</span>
+              <span class="skill-chip">Hyper-V</span>
+              <span class="skill-chip">Storage &amp; Infrastructure</span>
+              <span class="skill-chip">Log Analysis &amp; RCA</span>
+            </div>
+          </article>
+
+          <article class="ring-card skill-group-card" data-skill-cat="ba">
+            <div class="skill-group-card__head">
+              <h3 class="skill-group-card__title">Business Analysis</h3>
+              <span class="skill-group-card__count">17</span>
+            </div>
+            <div class="pillar__list">
+              <span class="skill-chip">Stakeholder Management</span>
+              <span class="skill-chip">Requirements Gathering</span>
+              <span class="skill-chip">Requirements Analysis</span>
+              <span class="skill-chip">Gap-Fit Analysis</span>
+              <span class="skill-chip">Business Process Analysis</span>
+              <span class="skill-chip">Workflow Analysis</span>
+              <span class="skill-chip">Process Mapping</span>
+              <span class="skill-chip">BPMN 2.0</span>
+              <span class="skill-chip">Swimlane Diagrams</span>
+              <span class="skill-chip">Flowcharts</span>
+              <span class="skill-chip">Data Flow</span>
+              <span class="skill-chip">UAT</span>
+              <span class="skill-chip">User Stories</span>
+              <span class="skill-chip">Acceptance Criteria</span>
+              <span class="skill-chip">BRD &amp; Functional Specs</span>
+              <span class="skill-chip">User Training</span>
+              <span class="skill-chip">Cross-Functional Coordination</span>
+            </div>
+          </article>
+
+          <article class="ring-card skill-group-card" data-skill-cat="health">
+            <div class="skill-group-card__head">
+              <h3 class="skill-group-card__title">Healthcare IT &amp; Integration</h3>
+              <span class="skill-group-card__count">10</span>
+            </div>
+            <div class="pillar__list">
+              <span class="skill-chip">PACS/DICOM</span>
+              <span class="skill-chip">HL7</span>
+              <span class="skill-chip">Mirth Connect</span>
+              <span class="skill-chip">ASTM</span>
+              <span class="skill-chip">EHR/EMR</span>
+              <span class="skill-chip">HIS Implementation</span>
+              <span class="skill-chip">Clinical Workflows</span>
+              <span class="skill-chip">CDS</span>
+              <span class="skill-chip">SNOMED CT</span>
+              <span class="skill-chip">System Integration</span>
+            </div>
+          </article>
+
+          <article class="ring-card skill-group-card" data-skill-cat="ai">
+            <div class="skill-group-card__head">
+              <h3 class="skill-group-card__title">AI &amp; Agentic Tools</h3>
+              <span class="skill-group-card__count">10</span>
+            </div>
+            <div class="pillar__list">
+              <span class="skill-chip">Google Gemini</span>
+              <span class="skill-chip">Deep Research</span>
+              <span class="skill-chip">AI Agents</span>
+              <span class="skill-chip">Google AI Studio</span>
+              <span class="skill-chip">Google Antigravity</span>
+              <span class="skill-chip">Claude Code</span>
+              <span class="skill-chip">Prompt Engineering (ASD-STE100)</span>
+              <span class="skill-chip">RAG</span>
+              <span class="skill-chip">n8n</span>
+              <span class="skill-chip">Workflow Automation</span>
+            </div>
+          </article>
+
+          <article class="ring-card skill-group-card" data-skill-cat="ops">
+            <div class="skill-group-card__head">
+              <h3 class="skill-group-card__title">Monitoring &amp; Support Tools</h3>
+              <span class="skill-group-card__count">12</span>
+            </div>
+            <div class="pillar__list">
+              <span class="skill-chip">Kibana</span>
+              <span class="skill-chip">Elasticsearch</span>
+              <span class="skill-chip">Grafana</span>
+              <span class="skill-chip">Prometheus</span>
+              <span class="skill-chip">Incident Management</span>
+              <span class="skill-chip">Problem Management</span>
+              <span class="skill-chip">Defect Tracking</span>
+              <span class="skill-chip">SLA Monitoring</span>
+              <span class="skill-chip">Issue Escalation</span>
+              <span class="skill-chip">Service Requests</span>
+              <span class="skill-chip">Product Support</span>
+              <span class="skill-chip">Go-Live Support</span>
+            </div>
+          </article>
+
+          <article class="ring-card skill-group-card" data-skill-cat="ops">
+            <div class="skill-group-card__head">
+              <h3 class="skill-group-card__title">Project Management, Soft Skills &amp; Languages</h3>
+              <span class="skill-group-card__count">PM + C2 / Native</span>
+            </div>
+            <div class="pillar__list">
+              <span class="skill-chip">Azure DevOps</span>
+              <span class="skill-chip">Agile / Scrum / Kanban</span>
+              <span class="skill-chip">Project Planning &amp; Tracking</span>
+              <span class="skill-chip">Sprint &amp; Backlog Mgmt</span>
+              <span class="skill-chip">Risk &amp; Change Mgmt</span>
+              <span class="skill-chip">Status Reporting</span>
+              <span class="skill-chip">Analytical Thinking</span>
+              <span class="skill-chip">Problem-Solving</span>
+              <span class="skill-chip">Presentation</span>
+              <span class="skill-chip">English (C2)</span>
+              <span class="skill-chip">Arabic (Native)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== INTERACTIVE PROFILE SHELL ======================== -->
+    <section class="section section--bg" id="shell">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 class="section-title">Interactive profile shell</h2>
+            <p class="section-subtitle">Query my resume directly from the terminal.</p>
+          </div>
+        </div>
+
+        <div class="workspace-frame">
+          <div class="workspace-topbar">
+            <div class="workspace-dots">
+              <span class="ws-num ws-num--active">1</span>
+              <span class="ws-num">2</span>
+              <span class="ws-num">3</span>
+              <span>m0tarkus // portfolio-shell</span>
+            </div>
+            <span>Giza, EG &middot; CPHIMS</span>
+          </div>
+
+          <div class="workspace-panes">
+            <!-- Left Interactive CLI Pane -->
+            <div class="wm-pane wm-pane--active">
+              <div class="wm-pane__head">
+                <strong>ghostty &mdash; ~/mohamed-el-tantawy</strong>
+                <span>interactive</span>
+              </div>
+              <div class="terminal-body">
+                <div>
+                  <div class="terminal-output" id="terminal-output">
+                    <div class="term-line"><span class="term-prompt">m0tarkus@himss:~$</span> whoami</div>
+                    <div class="term-line term-muted">Mohamed Tarek El-Tantawy
+Role     : Project Implementation Lead &amp; Business Analyst @ Health-Insights
+Focus    : Enterprise HIS Delivery &middot; EMR Implementations &middot; Business Analysis
+Certs    : CPHIMS &middot; Data Engineer in SQL &middot; MITx 6.431x &middot; SNOMED CT
+Location : Giza, Egypt</div>
+                  </div>
+
+                  <div class="term-cmd-chips" aria-label="Quick terminal commands">
+                    <button type="button" class="term-chip" data-term-cmd="help">help</button>
+                    <button type="button" class="term-chip" data-term-cmd="experience">experience</button>
+                    <button type="button" class="term-chip" data-term-cmd="projects">projects</button>
+                    <button type="button" class="term-chip" data-term-cmd="certs">certs</button>
+                    <button type="button" class="term-chip" data-term-cmd="skills">skills</button>
+                    <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
+                    <button type="button" class="term-chip" data-term-cmd="clear">clear</button>
+                  </div>
+                </div>
+
+                <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+                  <span class="term-prompt">m0tarkus@himss:~$</span>
+                  <input
+                    type="text"
+                    class="terminal-input"
+                    id="terminal-input"
+                    placeholder="Type a command (try: help, projects, certs)..."
+                    aria-label="Terminal command input"
+                  />
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Domain Monitor Pane -->
+            <div class="wm-pane">
+              <div class="wm-pane__head">
+                <strong>btop &mdash; clinical-it-profile</strong>
+                <span>live</span>
+              </div>
+              <div class="sys-pane-body">
+                <div class="sys-metric">
+                  <div class="sys-metric__row"><span>EMR / HIS Implementation &amp; BA</span><span>LEAD</span></div>
+                  <div class="sys-bar"><div style="width:96%"></div></div>
+                </div>
+                <div class="sys-metric">
+                  <div class="sys-metric__row"><span>Healthcare Standards (HL7 / SNOMED)</span><span>CPHIMS</span></div>
+                  <div class="sys-bar"><div style="width:92%"></div></div>
+                </div>
+                <div class="sys-metric">
+                  <div class="sys-metric__row"><span>SQL, REST APIs &amp; Linux Diagnostics</span><span>PROD</span></div>
+                  <div class="sys-bar"><div style="width:88%"></div></div>
+                </div>
+                <div class="sys-metric">
+                  <div class="sys-metric__row"><span>AI Agents, RAG &amp; n8n Automation</span><span>AGENTIC</span></div>
+                  <div class="sys-bar"><div style="width:85%"></div></div>
+                </div>
+
+                <table class="sys-table" aria-label="Deployment status summary">
+                  <thead>
+                    <tr>
+                      <th>Workstream</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>UNRWA New EMR (5 Regions)</td>
+                      <td>RUNNING</td>
+                    </tr>
+                    <tr>
+                      <td>NCI Egypt DB Migration</td>
+                      <td>COMPLETE</td>
+                    </tr>
+                    <tr>
+                      <td>Egypt Air Pharmacy Go-Live</td>
+                      <td>COMPLETE</td>
+                    </tr>
+                    <tr>
+                      <td>Pharmacy Docs Web App</td>
+                      <td>ACTIVE</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CREDENTIALS & EDUCATION ======================== -->
+    <section class="section section--deep" id="credentials">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 class="section-title">Certifications &amp; education</h2>
+          </div>
+        </div>
+
+        <div class="certs-grid">
+          <article class="ring-card ring-card--hover cert-card">
+            <div class="cert-card__head">
+              <div class="cert-card__issuer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>CPHIMS</span>
+              </div>
+              <span class="cert-card__code">HIMSS</span>
+            </div>
+            <p class="cert-card__desc">
+              Certified Professional in Health Information and Management Systems.
+            </p>
+            <div class="cert-card__footer">Healthcare IT</div>
+          </article>
+
+          <article class="ring-card ring-card--hover cert-card">
+            <div class="cert-card__head">
+              <div class="cert-card__issuer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+                <span>Data Engineer in SQL</span>
+              </div>
+              <span class="cert-card__code">DataCamp</span>
+            </div>
+            <p class="cert-card__desc">
+              Relational databases, SQL querying, and reporting pipelines.
+            </p>
+            <div class="cert-card__footer">Data &amp; SQL</div>
+          </article>
+
+          <article class="ring-card ring-card--hover cert-card">
+            <div class="cert-card__head">
+              <div class="cert-card__issuer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+                <span>MIT 6.431x</span>
+              </div>
+              <span class="cert-card__code">MITx</span>
+            </div>
+            <p class="cert-card__desc">
+              Statistics and Data Science &mdash; MITx MicroMasters Program.
+            </p>
+            <div class="cert-card__footer">Data Science</div>
+          </article>
+
+          <article class="ring-card ring-card--hover cert-card">
+            <div class="cert-card__head">
+              <div class="cert-card__issuer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                <span>SNOMED CT</span>
+              </div>
+              <span class="cert-card__code">SNOMED Int.</span>
+            </div>
+            <p class="cert-card__desc">
+              SNOMED CT Foundation &mdash; clinical terminology and interoperability.
+            </p>
+            <div class="cert-card__footer">Interoperability</div>
+          </article>
+        </div>
+
+        <!-- Education Highlight Bar -->
+        <div class="ring-card education-box">
+          <div>
+            <div class="education-box__label">Education &middot; June 2021 &middot; Egypt</div>
+            <h3 class="education-box__title">Modern Science &amp; Arts (MSA) University</h3>
+            <p class="education-box__sub">
+              BSc Pharmaceutical Sciences &mdash; Dual Degree Validated by University of Greenwich, UK
+            </p>
+          </div>
+
+          <div class="education-box__meta">
+            <div class="edu-stat">
+              <div class="edu-stat__val">3.6</div>
+              <div class="edu-stat__lbl">GPA</div>
+            </div>
+            <div class="edu-stat">
+              <div class="edu-stat__val">UK / EG</div>
+              <div class="edu-stat__lbl">Dual Validated</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CONTACT SECTION ======================== -->
+    <section class="section section--bg" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 class="section-title">Contact</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <article class="ring-card ring-card--hover contact-card">
+            <span class="contact-card__label">Email</span>
+            <span class="contact-card__value">mohamed84tarek@gmail.com</span>
+            <div class="contact-card__action">
+              <a href="mailto:mohamed84tarek@gmail.com" class="accent-link">Send email &rarr;</a>
+              <button type="button" class="inline-link" data-copy="mohamed84tarek@gmail.com">Copy</button>
+            </div>
+          </article>
+
+          <article class="ring-card ring-card--hover contact-card">
+            <span class="contact-card__label">Phone</span>
+            <span class="contact-card__value">+20 1017118217</span>
+            <div class="contact-card__action">
+              <a href="tel:+201017118217" class="accent-link">Call &rarr;</a>
+              <button type="button" class="inline-link" data-copy="+20 1017118217">Copy</button>
+            </div>
+          </article>
+
+          <article class="ring-card ring-card--hover contact-card">
+            <span class="contact-card__label">LinkedIn</span>
+            <span class="contact-card__value">linkedin.com/in/m-tt</span>
+            <div class="contact-card__action">
+              <a href="https://linkedin.com/in/m-tt" target="_blank" rel="noopener noreferrer" class="accent-link">Open profile &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ring-card ring-card--hover contact-card">
+            <span class="contact-card__label">GitHub</span>
+            <span class="contact-card__value">github.com/m0tarkus</span>
+            <div class="contact-card__action">
+              <a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer" class="accent-link">View repos &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-wordmark">Mohamed Tarek El-Tantawy</div>
+          <p class="footer-brand-desc">
+            CPHIMS &middot; Project Implementation Lead &amp; Business Analyst &middot; Giza, Egypt.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col__title">Explore</div>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#recommendations">Recommendations</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#credentials">Credentials</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col__title">Connect</div>
+          <ul class="footer-links">
+            <li><a href="mailto:mohamed84tarek@gmail.com">Email</a></li>
+            <li><a href="https://linkedin.com/in/m-tt" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="tel:+201017118217">+20 1017118217</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Mohamed Tarek El-Tantawy &middot; Giza, Egypt</span>
+        <span><a href="mailto:mohamed84tarek@gmail.com" class="inline-link">mohamed84tarek@gmail.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
