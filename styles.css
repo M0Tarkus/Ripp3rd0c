@@ -431,6 +431,8 @@ button {
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
   cursor: url("assets/syringe-cursor.svg") 1 1, crosshair;
 }
 

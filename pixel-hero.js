@@ -477,16 +477,18 @@ export function initHeroPixelSystem() {
   /* ---------- Syringe Injection Pixels & Impact Clear Shockwave ---------- */
   const injectedMap = new Map(); // key "col,row" -> pixel state
   let clearWave = null; // { x, y, radius, maxRadius, speed, accentColor }
+  let isInjecting = false;
+  let injectPos = { x: 0, y: 0 };
+  let injectAccum = 0;
 
-  function injectPixelsAt(heroX, heroY) {
+  function injectPixelsAt(heroX, heroY, targetCount = 28) {
     const now = performance.now() * 0.001;
     const centerCol = Math.floor(heroX / bgStep);
     const centerRow = Math.floor(heroY / bgStep);
-    const targetCount = 34;
     let added = 0;
 
-    // Expanding radial search so repeated clicks keep filling outward cleanly
-    for (let ring = 0; ring <= 14 && added < targetCount; ring++) {
+    // Expanding radial search so holding or clicking repeatedly fills outward cleanly
+    for (let ring = 0; ring <= 18 && added < targetCount; ring++) {
       const candidates = [];
       for (let dr = -ring; dr <= ring; dr++) {
         for (let dc = -ring; dc <= ring; dc++) {
@@ -497,13 +499,11 @@ export function initHeroPixelSystem() {
           if (c < 0 || c >= bgCols || r < 0 || r >= bgRows) continue;
           const key = `${c},${r}`;
           if (injectedMap.has(key)) continue;
-          // Organic circular splash falloff
           if (ring <= 2 || Math.random() < 0.72) {
             candidates.push({ c, r, dist });
           }
         }
       }
-      // Shuffle candidates in this ring
       for (let i = candidates.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
@@ -532,9 +532,9 @@ export function initHeroPixelSystem() {
           targetY: ty,
           level,
           bornAt: now,
-          settleDur: 0.16 + Math.min(0.28, cand.dist * 0.032) + Math.random() * 0.08,
+          settleDur: 0.14 + Math.min(0.26, cand.dist * 0.03) + Math.random() * 0.06,
           phase: Math.random() * Math.PI * 2,
-          state: "settling", // "settling" | "filled" | "blasted"
+          state: "settling",
           vx: 0,
           vy: 0,
           alpha: 1,
@@ -546,9 +546,10 @@ export function initHeroPixelSystem() {
 
     // Crisp micro-splash right at needle tip
     const splashColors = ["#e0f4ff", "#8cd8fc", "#38bdf8"];
-    for (let i = 0; i < 8; i++) {
-      const a = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
-      const spd = 65 + Math.random() * 115;
+    const sparkCount = targetCount >= 20 ? 7 : 3;
+    for (let i = 0; i < sparkCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 60 + Math.random() * 115;
       fxParticles.push({
         kind: "spark",
         x: heroX,
@@ -558,7 +559,7 @@ export function initHeroPixelSystem() {
         size: 3,
         color: splashColors[i % splashColors.length],
         life: 0,
-        maxLife: 0.35 + Math.random() * 0.25,
+        maxLife: 0.3 + Math.random() * 0.22,
         twinkle: 0,
       });
     }
@@ -1308,6 +1309,15 @@ export function initHeroPixelSystem() {
       bgCtx.fillRect(cell.x, cell.y, bgPixel, bgPixel);
     }
 
+    // Continuous pressurized injection while pointer is held down on hero background
+    if (isInjecting) {
+      injectAccum += dt;
+      while (injectAccum >= 0.055) {
+        injectAccum -= 0.055;
+        injectPixelsAt(injectPos.x, injectPos.y, 10);
+      }
+    }
+
     // 2. Syringe-Injected Background Pixels (blasted clean on name impact!)
     drawInjectedPixels(dt, timeSec);
 
@@ -1326,10 +1336,15 @@ export function initHeroPixelSystem() {
     bgMouse.x = e.clientX - rect.left;
     bgMouse.y = e.clientY - rect.top;
     bgMouse.active = true;
+    if (isInjecting) {
+      injectPos.x = bgMouse.x;
+      injectPos.y = bgMouse.y;
+    }
   });
 
   heroEl.addEventListener("pointerleave", () => {
     bgMouse.active = false;
+    isInjecting = false;
   });
 
   wmCanvas.addEventListener("pointermove", (e) => {
@@ -1345,16 +1360,30 @@ export function initHeroPixelSystem() {
     wmMouse.active = false;
   });
 
-  // Click anywhere on hero pixel background with syringe cursor to inject glowing pixels!
-  heroEl.addEventListener("click", (e) => {
+  // Press & hold anywhere on hero pixel background to continuously inject pixels until release!
+  heroEl.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
     if (e.target.closest("a, button, #hero-wordmark-canvas")) return;
     const rect = heroEl.getBoundingClientRect();
-    injectPixelsAt(e.clientX - rect.left, e.clientY - rect.top);
+    injectPos.x = e.clientX - rect.left;
+    injectPos.y = e.clientY - rect.top;
+    isInjecting = true;
+    injectAccum = 0;
+    injectPixelsAt(injectPos.x, injectPos.y, 24);
   });
+
+  const stopInjecting = () => {
+    isInjecting = false;
+    injectAccum = 0;
+  };
+  window.addEventListener("pointerup", stopInjecting);
+  window.addEventListener("pointercancel", stopInjecting);
+  window.addEventListener("blur", stopInjecting);
 
   // Trigger a new animation + impact shockwave every time the user clicks the pixel-art name!
   wmCanvas.addEventListener("click", (e) => {
     e.stopPropagation();
+    stopInjecting();
     triggerWordmarkFx(e.clientX, e.clientY);
   });
 
