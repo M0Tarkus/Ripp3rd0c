@@ -470,9 +470,200 @@ export function initHeroPixelSystem() {
 
   /* ---------- Click-Triggered Wordmark FX + Background Particle Bursts ---------- */
   let fxBag = [];
-  let activeFx = null; // { mode, startTime, duration, originX, originY, colOrder }
-  let fxParticles = []; // crisp pixel particles on bgCanvas
-  let fxRings = []; // expanding shockwave rings on bgCanvas
+  let activeFx = null;
+  let fxParticles = [];
+  let fxRings = [];
+
+  /* ---------- Syringe Injection Pixels & Impact Clear Shockwave ---------- */
+  const injectedMap = new Map(); // key "col,row" -> pixel state
+  let clearWave = null; // { x, y, radius, maxRadius, speed, accentColor }
+
+  function injectPixelsAt(heroX, heroY) {
+    const now = performance.now() * 0.001;
+    const centerCol = Math.floor(heroX / bgStep);
+    const centerRow = Math.floor(heroY / bgStep);
+    const targetCount = 34;
+    let added = 0;
+
+    // Expanding radial search so repeated clicks keep filling outward cleanly
+    for (let ring = 0; ring <= 14 && added < targetCount; ring++) {
+      const candidates = [];
+      for (let dr = -ring; dr <= ring; dr++) {
+        for (let dc = -ring; dc <= ring; dc++) {
+          const dist = Math.hypot(dc, dr);
+          if (dist < ring - 0.5 || dist > ring + 0.5) continue;
+          const c = centerCol + dc;
+          const r = centerRow + dr;
+          if (c < 0 || c >= bgCols || r < 0 || r >= bgRows) continue;
+          const key = `${c},${r}`;
+          if (injectedMap.has(key)) continue;
+          // Organic circular splash falloff
+          if (ring <= 2 || Math.random() < 0.72) {
+            candidates.push({ c, r, dist });
+          }
+        }
+      }
+      // Shuffle candidates in this ring
+      for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+      }
+      for (const cand of candidates) {
+        if (added >= targetCount) break;
+        const key = `${cand.c},${cand.r}`;
+        const tx = cand.c * bgStep + Math.floor((bgStep - bgPixel) / 2);
+        const ty = cand.r * bgStep + Math.floor((bgStep - bgPixel) / 2);
+        const level =
+          cand.dist <= 1.5
+            ? 0
+            : cand.dist <= 3.2
+            ? 1
+            : cand.dist <= 5.5
+            ? 2
+            : 3;
+
+        injectedMap.set(key, {
+          key,
+          x: heroX,
+          y: heroY,
+          startX: heroX,
+          startY: heroY,
+          targetX: tx,
+          targetY: ty,
+          level,
+          bornAt: now,
+          settleDur: 0.16 + Math.min(0.28, cand.dist * 0.032) + Math.random() * 0.08,
+          phase: Math.random() * Math.PI * 2,
+          state: "settling", // "settling" | "filled" | "blasted"
+          vx: 0,
+          vy: 0,
+          alpha: 1,
+          flashColor: null,
+        });
+        added++;
+      }
+    }
+
+    // Crisp micro-splash right at needle tip
+    const splashColors = ["#e0f4ff", "#8cd8fc", "#38bdf8"];
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI * 2 * i) / 8 + Math.random() * 0.4;
+      const spd = 65 + Math.random() * 115;
+      fxParticles.push({
+        kind: "spark",
+        x: heroX,
+        y: heroY,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        size: 3,
+        color: splashColors[i % splashColors.length],
+        life: 0,
+        maxLife: 0.35 + Math.random() * 0.25,
+        twinkle: 0,
+      });
+    }
+  }
+
+  function triggerClearShockwave(originX, originY, accentColor) {
+    if (injectedMap.size === 0) return;
+    const maxRadius = Math.hypot(
+      Math.max(originX, heroW - originX),
+      Math.max(originY, heroH - originY)
+    ) + 80;
+
+    clearWave = {
+      x: originX,
+      y: originY,
+      radius: 0,
+      maxRadius,
+      speed: 1050,
+      accentColor: accentColor || "#e0f4ff",
+    };
+
+    // Visible impact ring sweeping out over the injected background
+    fxRings.push({
+      x: originX,
+      y: originY,
+      radius: 12,
+      maxRadius,
+      speed: 1050,
+      color: accentColor || "#38bdf8",
+      alpha: 0.85,
+    });
+  }
+
+  function drawInjectedPixels(dt, timeSec) {
+    if (clearWave) {
+      clearWave.radius += clearWave.speed * dt;
+      if (clearWave.radius > clearWave.maxRadius) {
+        clearWave = null;
+      }
+    }
+
+    if (injectedMap.size === 0) return;
+
+    const toDelete = [];
+    for (const [key, cell] of injectedMap) {
+      // Check if name explosion shockwave just impacted this injected pixel
+      if (clearWave && cell.state !== "blasted") {
+        const dx = cell.x - clearWave.x;
+        const dy = cell.y - clearWave.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= clearWave.radius) {
+          cell.state = "blasted";
+          const nx = dist > 0.1 ? dx / dist : Math.cos(cell.phase);
+          const ny = dist > 0.1 ? dy / dist : Math.sin(cell.phase);
+          const impulse = 360 + Math.random() * 340;
+          cell.vx = nx * impulse + (Math.random() - 0.5) * 90;
+          cell.vy = ny * impulse + (Math.random() - 0.5) * 90;
+          cell.flashColor = clearWave.accentColor;
+        }
+      }
+
+      if (cell.state === "settling") {
+        const p = Math.min(1, (timeSec - cell.bornAt) / cell.settleDur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        cell.x = cell.startX + (cell.targetX - cell.startX) * ease;
+        cell.y = cell.startY + (cell.targetY - cell.startY) * ease;
+        if (p >= 1) {
+          cell.x = cell.targetX;
+          cell.y = cell.targetY;
+          cell.state = "filled";
+        }
+      } else if (cell.state === "blasted") {
+        cell.x += cell.vx * dt;
+        cell.y += cell.vy * dt;
+        cell.vx *= 0.96;
+        cell.vy *= 0.96;
+        cell.alpha -= dt * 1.95;
+        if (cell.alpha <= 0.02 || cell.x < -30 || cell.x > heroW + 30 || cell.y < -30 || cell.y > heroH + 30) {
+          toDelete.push(key);
+          continue;
+        }
+      }
+
+      // Draw pixel
+      let color = palette.bands[cell.level];
+      if (cell.state === "filled" && !prefersReducedMotion) {
+        const shimmer = Math.sin(timeSec * 2.4 + cell.phase);
+        if (shimmer > 0.85 && cell.level > 0) {
+          color = palette.bands[cell.level - 1];
+        }
+      } else if (cell.state === "blasted") {
+        color = cell.alpha > 0.65 ? cell.flashColor || "#e0f4ff" : palette.bands[cell.level];
+      }
+
+      bgCtx.save();
+      bgCtx.globalAlpha = Math.max(0, cell.alpha * 0.92);
+      bgCtx.fillStyle = color;
+      bgCtx.fillRect(Math.round(cell.x), Math.round(cell.y), bgPixel, bgPixel);
+      bgCtx.restore();
+    }
+
+    for (let i = 0; i < toDelete.length; i++) {
+      injectedMap.delete(toDelete[i]);
+    }
+  }
 
   function nextFxMode() {
     if (fxBag.length === 0) {
@@ -666,7 +857,10 @@ export function initHeroPixelSystem() {
       originRow,
     };
 
-    spawnFxBurst(mode, clientX - heroRect.left, clientY - heroRect.top);
+    const heroClickX = clientX - heroRect.left;
+    const heroClickY = clientY - heroRect.top;
+    spawnFxBurst(mode, heroClickX, heroClickY);
+    triggerClearShockwave(heroClickX, heroClickY, mode.burstColors[0]);
 
     window.dispatchEvent(
       new CustomEvent("wordmark-fx", {
@@ -1095,6 +1289,15 @@ export function initHeroPixelSystem() {
         }
       }
 
+      if (clearWave) {
+        const cdx = cell.x + bgPixel * 0.5 - clearWave.x;
+        const cdy = cell.y + bgPixel * 0.5 - clearWave.y;
+        const cdist = Math.hypot(cdx, cdy);
+        if (Math.abs(cdist - clearWave.radius) < 36) {
+          cell.energy = Math.max(cell.energy, 0.9);
+        }
+      }
+
       if (cell.energy > 0.01) {
         const boost = cell.energy > 0.68 ? 3 : cell.energy > 0.35 ? 2 : 1;
         level = Math.max(0, level - boost);
@@ -1105,13 +1308,16 @@ export function initHeroPixelSystem() {
       bgCtx.fillRect(cell.x, cell.y, bgPixel, bgPixel);
     }
 
-    // 2. Ambient Healthcare & AI Pixel-Art Rain (2–3 items at a time)
+    // 2. Syringe-Injected Background Pixels (blasted clean on name impact!)
+    drawInjectedPixels(dt, timeSec);
+
+    // 3. Ambient Healthcare & AI Pixel-Art Rain (2–3 items at a time)
     drawRain(dt, timeSec);
 
-    // 3. Click Animation Burst Particles & Shockwave Rings
+    // 4. Click Animation Burst Particles & Shockwave Rings
     drawFxParticles(dt, timeSec);
 
-    // 4. Pixel-Art Name Wordmark (Idle or Active Click Animation)
+    // 5. Pixel-Art Name Wordmark (Idle or Active Click Animation)
     drawWordmark(timeSec);
   }
 
@@ -1139,8 +1345,16 @@ export function initHeroPixelSystem() {
     wmMouse.active = false;
   });
 
-  // Trigger a new animation every time the user clicks the pixel-art name!
+  // Click anywhere on hero pixel background with syringe cursor to inject glowing pixels!
+  heroEl.addEventListener("click", (e) => {
+    if (e.target.closest("a, button, #hero-wordmark-canvas")) return;
+    const rect = heroEl.getBoundingClientRect();
+    injectPixelsAt(e.clientX - rect.left, e.clientY - rect.top);
+  });
+
+  // Trigger a new animation + impact shockwave every time the user clicks the pixel-art name!
   wmCanvas.addEventListener("click", (e) => {
+    e.stopPropagation();
     triggerWordmarkFx(e.clientX, e.clientY);
   });
 

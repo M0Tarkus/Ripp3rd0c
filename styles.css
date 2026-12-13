@@ -431,6 +431,16 @@ button {
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
+  cursor: url("assets/syringe-cursor.svg") 1 1, crosshair;
+}
+
+.hero:active {
+  cursor: url("assets/syringe-cursor-pressed.svg") 1 1, crosshair;
+}
+
+.hero a,
+.hero button {
+  cursor: pointer;
 }
 
 .hero__canvas {
