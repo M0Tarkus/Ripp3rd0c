@@ -36,6 +36,7 @@
             <rect x="2" y="2" width="20" height="20" stroke="currentColor" stroke-width="1.8" />
             <path d="M6 17V7h2l3 4 3-4h2v10h-2v-6.5l-3 3.8-3-3.8V17H6z" fill="currentColor" />
           </svg>
+          <span class="brand-mark__handle">RIPP<span>3</span>RD<span>0</span>C</span>
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
@@ -164,11 +165,27 @@
       </div>
     </section>
 
+    <!-- ======================== RIPPERDOC LIVE ECG TELEMETRY DIVIDER ======================== -->
+    <div class="ecg-divider" aria-hidden="true">
+      <svg class="ecg-divider__svg" viewBox="0 0 1400 32" preserveAspectRatio="none">
+        <path
+          class="ecg-line-bg"
+          d="M0,16 L240,16 L252,16 L258,12 L264,16 L274,16 L280,21 L287,4 L295,28 L302,16 L314,16 L322,12 L332,16 L640,16 L652,16 L658,12 L664,16 L674,16 L680,21 L687,4 L695,28 L702,16 L714,16 L722,12 L732,16 L1040,16 L1052,16 L1058,12 L1064,16 L1074,16 L1080,21 L1087,4 L1095,28 L1102,16 L1114,16 L1122,12 L1132,16 L1400,16"
+        />
+        <path
+          class="ecg-line-pulse"
+          d="M0,16 L240,16 L252,16 L258,12 L264,16 L274,16 L280,21 L287,4 L295,28 L302,16 L314,16 L322,12 L332,16 L640,16 L652,16 L658,12 L664,16 L674,16 L680,21 L687,4 L695,28 L702,16 L714,16 L722,12 L732,16 L1040,16 L1052,16 L1058,12 L1064,16 L1074,16 L1080,21 L1087,4 L1095,28 L1102,16 L1114,16 L1122,12 L1132,16 L1400,16"
+        />
+      </svg>
+      <span class="ecg-divider__label"><span class="pulse-dot"></span>BIO-LINK // ACTIVE</span>
+    </div>
+
     <!-- ======================== ABOUT SECTION ======================== -->
     <section class="section section--bg" id="about">
       <div class="container">
         <div class="about-grid">
           <div>
+            <div class="hud-tag">SYS.01 // RIPP3RD0C PROFILE</div>
             <h2 class="typed-heading">
               <span id="about-typed-text">Enterprise HIS delivery, end-to-end</span><span class="typed-caret" aria-hidden="true"></span>
             </h2>
@@ -185,9 +202,13 @@
             </ul>
           </div>
 
-          <aside class="ring-card portrait-card" aria-label="Mohamed Tarek El-Tantawy portrait">
+          <aside class="ring-card portrait-card hud-corner-box" aria-label="Mohamed Tarek El-Tantawy portrait">
             <div class="portrait-card__stage">
-              <span class="portrait-card__tag" data-i18n="portrait.tag">CPHIMS &middot; Giza, EG</span>
+              <div class="portrait-card__hud-top">
+                <span class="portrait-card__tag"><span class="pulse-dot"></span><span data-i18n="portrait.tag">CPHIMS &middot; Giza, EG</span></span>
+                <span class="portrait-card__tag">OPTIC v4.2</span>
+              </div>
+              <div class="portrait-card__scan" aria-hidden="true"></div>
               <img
                 src="assets/mohamed-profile.jpg"
                 alt="Pixel-art profile portrait of Mohamed Tarek El-Tantawy"
@@ -195,6 +216,11 @@
                 width="768"
                 height="1024"
               />
+            </div>
+            <div class="portrait-card__vitals" aria-hidden="true">
+              <span>BIO-SYNC <strong>99.4%</strong></span>
+              <span>HR <strong>72 BPM</strong></span>
+              <span>LINK <strong>ONLINE</strong></span>
             </div>
             <div class="portrait-card__footer">
               <div class="profile-chip">
@@ -224,6 +250,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
+            <div class="hud-tag">SYS.02 // TELEMETRY</div>
             <h2 class="section-title" data-i18n="figures.title">Impact by the numbers</h2>
           </div>
         </div>
@@ -272,6 +299,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
+            <div class="hud-tag">SYS.03 // CLINICAL LOGS</div>
             <h2 class="section-title" data-i18n="exp.title">Experience</h2>
           </div>
           <a href="#projects" class="inline-link" data-i18n="exp.link">Selected deployments &rarr;</a>
@@ -385,6 +413,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
+            <div class="hud-tag">SYS.04 // DEPLOYMENTS</div>
             <h2 class="section-title" data-i18n="proj.title">Selected projects</h2>
           </div>
           <a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="proj.link">
@@ -394,7 +423,7 @@
 
         <div class="projects-grid">
           <!-- Project 1 -->
-          <article class="ring-card ring-card--hover project-card project-card--featured">
+          <article class="ring-card ring-card--hover project-card project-card--featured hud-corner-box">
             <div class="project-preview" aria-hidden="true">
               <div class="project-preview__bar">
                 <span>emr-rollout // unrwa-new-emr</span>
@@ -550,6 +579,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
+            <div class="hud-tag">SYS.05 // PEER SIGNALS</div>
             <h2 class="section-title" data-i18n="rec.title">Recommendations</h2>
             <p class="section-subtitle" data-i18n="rec.subtitle">What colleagues and partners wrote on LinkedIn.</p>
           </div>
@@ -765,6 +795,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
+            <div class="hud-tag">SYS.06 // CYBERWARE STACK</div>
             <h2 class="section-title" data-i18n="skills.title">Skills &amp; stack</h2>
           </div>
         </div>
@@ -967,12 +998,13 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
+            <div class="hud-tag">SYS.07 // NEURAL SHELL</div>
             <h2 class="section-title" data-i18n="shell.title">Interactive profile shell</h2>
             <p class="section-subtitle" data-i18n="shell.subtitle">Query my resume directly from the terminal.</p>
           </div>
         </div>
 
-        <div class="workspace-frame">
+        <div class="workspace-frame hud-corner-box">
           <div class="workspace-topbar">
             <div class="workspace-dots">
               <span class="ws-num ws-num--active">1</span>
@@ -1087,6 +1119,7 @@ Location : Giza, Egypt</div>
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
+            <div class="hud-tag">SYS.08 // ACCREDITATIONS</div>
             <h2 class="section-title" data-i18n="cred.title">Certifications &amp; education</h2>
           </div>
         </div>
@@ -1190,6 +1223,7 @@ Location : Giza, Egypt</div>
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
+            <div class="hud-tag">SYS.09 // COMMS</div>
             <h2 class="section-title" data-i18n="contact.title">Contact</h2>
           </div>
         </div>

@@ -149,7 +149,7 @@ button {
 }
 
 .ring-card--hover:hover {
-  box-shadow: var(--t-elevation-hover);
+  box-shadow: var(--t-elevation-hover), 0 0 22px rgba(56, 189, 248, 0.08);
 }
 
 .section-header {
@@ -163,6 +163,138 @@ button {
 
 .section-header__copy {
   max-width: 580px;
+}
+
+.hud-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-brand);
+  margin-bottom: 10px;
+  opacity: 0.88;
+}
+
+.hud-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background-color: var(--t-brand);
+  box-shadow: 0 0 8px var(--t-brand);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hud-corner-box {
+  position: relative;
+}
+
+.hud-corner-box::before,
+.hud-corner-box::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 3;
+  transition: border-color 0.18s ease, width 0.18s ease, height 0.18s ease;
+}
+
+.hud-corner-box::before {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid rgba(56, 189, 248, 0.55);
+  border-left: 1.5px solid rgba(56, 189, 248, 0.55);
+}
+
+.hud-corner-box::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid rgba(56, 189, 248, 0.55);
+  border-right: 1.5px solid rgba(56, 189, 248, 0.55);
+}
+
+.hud-corner-box:hover::before,
+.hud-corner-box:hover::after {
+  border-color: var(--t-brand);
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Live Ripperdoc ECG Pulse Divider ---------- */
+.ecg-divider {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  background-color: var(--t-field-bg);
+  border-top: 1px solid var(--t-border-subtle);
+  border-bottom: 1px solid var(--t-border-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.ecg-divider__svg {
+  width: 100%;
+  height: 32px;
+  display: block;
+}
+
+.ecg-line-bg {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.14);
+  stroke-width: 1.25;
+}
+
+.ecg-line-pulse {
+  fill: none;
+  stroke: var(--t-brand);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+  stroke-dasharray: 220 1180;
+  animation: ecg-sweep 4.2s linear infinite;
+}
+
+@keyframes ecg-sweep {
+  from { stroke-dashoffset: 1400; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ecg-divider__label {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--t-brand);
+  background-color: rgba(7, 16, 31, 0.88);
+  padding: 2px 8px;
+  border: 1px solid var(--t-border-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--t-brand);
+  box-shadow: 0 0 8px var(--t-brand);
+  display: inline-block;
+  animation: hud-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hud-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
 }
 
 .section-title {
@@ -236,10 +368,13 @@ button {
 .btn--primary {
   background-color: var(--t-brand);
   color: var(--t-brand-ink);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
 }
 
 .btn--primary:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.1);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.4);
 }
 
 .btn--secondary {
@@ -301,6 +436,19 @@ button {
   gap: 10px;
   color: var(--t-brand);
   transition: opacity 0.15s ease;
+}
+
+.brand-mark__handle {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--t-text);
+  text-transform: uppercase;
+}
+
+.brand-mark__handle span {
+  color: var(--t-brand);
 }
 
 .brand-mark:hover {
@@ -642,20 +790,90 @@ button {
   overflow: hidden;
 }
 
-.portrait-card__tag {
+/* Subtle Ripperdoc optical scanline & live scanner sweep over portrait */
+.portrait-card__stage::before {
+  content: "";
   position: absolute;
-  top: 12px;
-  left: 12px;
+  inset: 0;
   z-index: 2;
-  font-size: 11px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(56, 189, 248, 0.045) 3px,
+    rgba(56, 189, 248, 0.045) 4px
+  );
+}
+
+.portrait-card__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 189, 248, 0.18) 50%,
+    rgba(224, 244, 255, 0.45) 52%,
+    transparent
+  );
+  animation: optical-scan 5.5s ease-in-out infinite;
+}
+
+@keyframes optical-scan {
+  0% { top: -40px; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.portrait-card__hud-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.portrait-card__tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--t-brand);
-  background-color: rgba(7, 16, 31, 0.84);
+  background-color: rgba(7, 16, 31, 0.86);
   backdrop-filter: blur(4px);
   border: 1px solid var(--t-border-strong);
   padding: 3px 8px;
   border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.portrait-card__vitals {
+  padding: 8px 16px;
+  background-color: var(--t-field-bg);
+  border-bottom: 1px solid var(--t-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--t-text-muted);
+}
+
+.portrait-card__vitals strong {
+  color: var(--t-brand);
+  font-weight: 600;
 }
 
 .portrait-card__img {
@@ -996,6 +1214,13 @@ button {
   position: relative;
   height: 148px;
   background-color: var(--t-field-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(56, 189, 248, 0.025) 3px,
+    rgba(56, 189, 248, 0.025) 4px
+  );
   border-bottom: 1px solid var(--t-border-subtle);
   padding: 15px 18px;
   font-family: var(--font-mono);
@@ -1727,7 +1952,10 @@ button {
   html {
     scroll-behavior: auto;
   }
-  .typed-caret {
+  .typed-caret,
+  .ecg-line-pulse,
+  .pulse-dot,
+  .portrait-card__scan {
     animation: none;
   }
 }
@@ -1768,11 +1996,6 @@ html[dir="rtl"] .exp-bullets li::before {
   right: 0;
 }
 
-html[dir="rtl"] .portrait-card__tag {
-  left: auto;
-  right: 12px;
-}
-
 html[dir="rtl"] .typed-caret {
   margin-left: 0;
   margin-right: 0.12em;
@@ -1780,7 +2003,10 @@ html[dir="rtl"] .typed-caret {
 
 html[dir="rtl"] .hero__wordmark-wrap,
 html[dir="rtl"] .project-preview,
-html[dir="rtl"] .workspace-frame {
+html[dir="rtl"] .workspace-frame,
+html[dir="rtl"] .ecg-divider,
+html[dir="rtl"] .portrait-card__hud-top,
+html[dir="rtl"] .portrait-card__vitals {
   direction: ltr;
   text-align: left;
 }
