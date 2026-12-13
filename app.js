@@ -1,4 +1,7 @@
 import { initHeroPixelSystem } from "./pixel-hero.js";
+import { AR, TYPED_PHRASES } from "./i18n.js";
+
+const LANG_STORAGE_KEY = "mt-portfolio-lang";
 
 document.addEventListener("DOMContentLoaded", () => {
   const toastEl = document.getElementById("toast");
@@ -16,6 +19,154 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Hero Pixel Field & Wordmark ---------- */
   initHeroPixelSystem();
+
+  /* ---------- Bilingual Engine (EN / AR) ---------- */
+  const i18nNodes = Array.from(document.querySelectorAll("[data-i18n], [data-i18n-html]"));
+  const EN_CACHE = new Map();
+  const EN_TITLE = document.title;
+
+  i18nNodes.forEach((el) => {
+    if (el.hasAttribute("data-i18n-html")) {
+      EN_CACHE.set(el, { html: true, val: el.innerHTML });
+    } else {
+      EN_CACHE.set(el, { html: false, val: el.textContent });
+    }
+  });
+
+  let currentLang = "en";
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+  if (urlLang === "ar" || urlLang === "en") {
+    currentLang = urlLang;
+  } else if (savedLang === "ar" || savedLang === "en") {
+    currentLang = savedLang;
+  }
+
+  const langBtn = document.getElementById("lang-toggle-btn");
+
+  /* ---------- Typed Heading Effect in #about ---------- */
+  const typedTextEl = document.getElementById("about-typed-text");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let typingTimeout = null;
+
+  function startTypingLoop(lang) {
+    if (!typedTextEl) return;
+    clearTimeout(typingTimeout);
+    const phrases = TYPED_PHRASES[lang] || TYPED_PHRASES.en;
+    typedTextEl.textContent = phrases[0];
+    if (prefersReducedMotion) return;
+
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let deleting = true;
+
+    function tick() {
+      const target = phrases[phraseIdx];
+      if (!deleting) {
+        charIdx++;
+        typedTextEl.textContent = target.slice(0, charIdx);
+        if (charIdx >= target.length) {
+          deleting = true;
+          typingTimeout = setTimeout(tick, 2800);
+          return;
+        }
+        typingTimeout = setTimeout(tick, 48);
+      } else {
+        charIdx--;
+        typedTextEl.textContent = target.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          typingTimeout = setTimeout(tick, 360);
+          return;
+        }
+        typingTimeout = setTimeout(tick, 24);
+      }
+    }
+
+    typingTimeout = setTimeout(tick, 3200);
+  }
+
+  function updateRecToggleLabels() {
+    document.querySelectorAll("[data-rec-toggle]").forEach((btn) => {
+      const card = btn.closest(".rec-card");
+      const expanded = card?.classList.contains("is-expanded");
+      if (currentLang === "ar") {
+        btn.textContent = expanded ? AR["rec.showless"] : AR["rec.readfull"];
+      } else {
+        btn.textContent = expanded ? "Show less" : "Read full →";
+      }
+    });
+  }
+
+  function applyLanguage(lang, announce = false) {
+    currentLang = lang === "ar" ? "ar" : "en";
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+    localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+
+    // Update URL query param cleanly without reloading
+    try {
+      const u = new URL(window.location.href);
+      if (currentLang === "ar") {
+        u.searchParams.set("lang", "ar");
+      } else {
+        u.searchParams.delete("lang");
+      }
+      window.history.replaceState({}, "", u.toString());
+    } catch {
+      // Ignore under non-HTTP origins
+    }
+
+    // Apply document title & text nodes
+    document.title = currentLang === "ar" ? AR["doc.title"] : EN_TITLE;
+
+    i18nNodes.forEach((el) => {
+      const isHtml = el.hasAttribute("data-i18n-html");
+      const key = isHtml ? el.getAttribute("data-i18n-html") : el.getAttribute("data-i18n");
+      if (currentLang === "ar" && AR[key] !== undefined) {
+        if (isHtml) {
+          el.innerHTML = AR[key];
+        } else {
+          el.textContent = AR[key];
+        }
+      } else {
+        const cached = EN_CACHE.get(el);
+        if (cached) {
+          if (cached.html) el.innerHTML = cached.val;
+          else el.textContent = cached.val;
+        }
+      }
+    });
+
+    // Update toggle button label: shows "ar" when in English, "en" when in Arabic
+    if (langBtn) {
+      langBtn.textContent = currentLang === "ar" ? "en" : "ar";
+      langBtn.setAttribute(
+        "aria-label",
+        currentLang === "ar" ? "Switch to English" : "Switch to Arabic"
+      );
+      langBtn.setAttribute(
+        "title",
+        currentLang === "ar" ? "Switch to English (en)" : "النسخة العربية (ar)"
+      );
+    }
+
+    updateRecToggleLabels();
+    startTypingLoop(currentLang);
+
+    if (announce) {
+      showToast(currentLang === "ar" ? AR["toast.lang.ar"] : AR["toast.lang.en"]);
+    }
+  }
+
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "ar" : "en", true);
+    });
+  }
+
+  applyLanguage(currentLang, false);
 
   /* ---------- Sticky Header Scroll State & Scroll Spy ---------- */
   const headerEl = document.getElementById("site-header");
@@ -67,50 +218,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- Typed Heading Effect in #about ---------- */
-  const typedTextEl = document.getElementById("about-typed-text");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const phrases = [
-    "Enterprise HIS delivery, end-to-end",
-    "Shipping complex clinical systems",
-    "EMR implementation & business analysis",
-  ];
-
-  if (typedTextEl && !prefersReducedMotion) {
-    let phraseIdx = 0;
-    let charIdx = phrases[0].length;
-    let deleting = false;
-
-    function tickTyping() {
-      const target = phrases[phraseIdx];
-      if (!deleting) {
-        charIdx++;
-        typedTextEl.textContent = target.slice(0, charIdx);
-        if (charIdx >= target.length) {
-          deleting = true;
-          setTimeout(tickTyping, 2800);
-          return;
-        }
-        setTimeout(tickTyping, 48);
-      } else {
-        charIdx--;
-        typedTextEl.textContent = target.slice(0, charIdx);
-        if (charIdx <= 0) {
-          deleting = false;
-          phraseIdx = (phraseIdx + 1) % phrases.length;
-          setTimeout(tickTyping, 360);
-          return;
-        }
-        setTimeout(tickTyping, 24);
-      }
-    }
-
-    setTimeout(() => {
-      deleting = true;
-      tickTyping();
-    }, 3200);
-  }
-
   /* ---------- Experience Category Filter ---------- */
   const expFilterBtns = document.querySelectorAll("[data-exp-filter]");
   const expItems = document.querySelectorAll(".exp-item");
@@ -158,6 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "  certs        — CPHIMS, DataCamp SQL, MITx, SNOMED CT",
         "  skills       — Healthcare IT, BA, AI, Infra",
         "  contact      — email, phone, GitHub, LinkedIn",
+        "  lang <en|ar> — switch site language",
         "  clear        — reset terminal output",
       ].join("\n"),
     whoami: () =>
@@ -230,10 +338,24 @@ document.addEventListener("DOMContentLoaded", () => {
   function runTerminalCommand(raw) {
     const trimmed = raw.trim();
     if (!trimmed) return;
-    const cmd = trimmed.split(/\s+/)[0].toLowerCase();
+    const parts = trimmed.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
 
     if (cmd === "clear") {
       if (termOutput) termOutput.innerHTML = "";
+      return;
+    }
+
+    if (cmd === "lang") {
+      const target = (parts[1] || "").toLowerCase();
+      if (target === "ar" || target === "en") {
+        applyLanguage(target, true);
+        appendTermBlock(trimmed, `Language switched -> ${target}`);
+      } else {
+        const next = currentLang === "en" ? "ar" : "en";
+        applyLanguage(next, true);
+        appendTermBlock(trimmed, `Language toggled -> ${next}`);
+      }
       return;
     }
 
@@ -266,7 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!card) return;
       const expanded = card.classList.toggle("is-expanded");
       btn.setAttribute("aria-expanded", String(expanded));
-      btn.textContent = expanded ? "Show less" : "Read full →";
+      updateRecToggleLabels();
     });
   });
 
@@ -274,9 +396,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const val = btn.getAttribute("data-copy");
+      const prefix = currentLang === "ar" ? AR["toast.copied"] : "Copied:";
       try {
         await navigator.clipboard.writeText(val);
-        showToast(`Copied: ${val}`);
+        showToast(`${prefix} ${val}`);
       } catch {
         const area = document.createElement("textarea");
         area.value = val;
@@ -286,7 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
         area.select();
         document.execCommand("copy");
         document.body.removeChild(area);
-        showToast(`Copied: ${val}`);
+        showToast(`${prefix} ${val}`);
       }
     });
   });

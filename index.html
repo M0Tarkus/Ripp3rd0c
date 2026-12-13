@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,11 +16,11 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%2307101f'/%3E%3Cpath fill='%2338bdf8' fill-rule='evenodd' d='M2 2h20v20H2V2zm2 2v16h16V4H4zm3 3h2v10H7V7zm8 0h2v10h-2V7zm-5 2h4v2h-4V9zm1 2h2v4h-2v-4z'/%3E%3C/svg%3E"
   />
 
-  <!-- Geist (Headings) + JetBrains Mono (Body/UI) -->
+  <!-- Geist + JetBrains Mono + IBM Plex Sans Arabic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet"
   />
 
@@ -39,12 +39,12 @@
         </a>
 
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#recommendations">Recommendations</a>
-          <a href="#skills">Skills</a>
-          <a href="#credentials">Credentials</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#experience" data-i18n="nav.experience">Experience</a>
+          <a href="#projects" data-i18n="nav.projects">Projects</a>
+          <a href="#recommendations" data-i18n="nav.recommendations">Recommendations</a>
+          <a href="#skills" data-i18n="nav.skills">Skills</a>
+          <a href="#credentials" data-i18n="nav.credentials">Credentials</a>
         </nav>
       </div>
 
@@ -75,7 +75,16 @@
           </svg>
         </a>
 
-        <a href="#contact" class="btn btn--primary btn--sm">Contact</a>
+        <!-- Bilingual Language Toggle right beside LinkedIn icon -->
+        <button
+          type="button"
+          class="lang-btn"
+          id="lang-toggle-btn"
+          aria-label="Switch to Arabic"
+          title="النسخة العربية (ar)"
+        >ar</button>
+
+        <a href="#contact" class="btn btn--primary btn--sm" data-i18n="nav.contact">Contact</a>
 
         <button
           type="button"
@@ -94,15 +103,15 @@
 
   <!-- Mobile Navigation Drawer -->
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-    <a href="#about">About</a>
-    <a href="#figures">Impact</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#recommendations">Recommendations</a>
-    <a href="#skills">Skills</a>
-    <a href="#shell">Shell</a>
-    <a href="#credentials">Credentials</a>
-    <a href="#contact">Contact</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#figures" data-i18n="nav.impact">Impact</a>
+    <a href="#experience" data-i18n="nav.experience">Experience</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
+    <a href="#recommendations" data-i18n="nav.recommendations">Recommendations</a>
+    <a href="#skills" data-i18n="nav.skills">Skills</a>
+    <a href="#shell" data-i18n="nav.shell">Shell</a>
+    <a href="#credentials" data-i18n="nav.credentials">Credentials</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
 
   <main>
@@ -123,11 +132,11 @@
         </div>
 
         <p class="hero__tagline">
-          Healthcare IT, EMR Implementation &amp; Business Analysis
+          <span data-i18n="hero.tagline">Healthcare IT, EMR Implementation &amp; Business Analysis</span>
           <span class="hero__tagline-muted">&middot; CPHIMS</span>
         </p>
 
-        <p class="hero__subtitle">
+        <p class="hero__subtitle" data-i18n="hero.subtitle">
           Enterprise HIS delivery &mdash; shipping complex systems end-to-end.
         </p>
 
@@ -137,20 +146,20 @@
               <rect width="20" height="16" x="2" y="4" rx="1" />
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
             </svg>
-            <span>Get in touch</span>
+            <span data-i18n="hero.cta.contact">Get in touch</span>
           </a>
           <a href="#projects" class="btn btn--secondary">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M8 5v14l11-7z" />
             </svg>
-            <span>See my work</span>
+            <span data-i18n="hero.cta.work">See my work</span>
           </a>
         </div>
 
         <div class="hero__meta-strip">
-          <span class="hero__meta-item"><span class="hero__meta-dot"></span>Giza, Egypt</span>
+          <span class="hero__meta-item"><span class="hero__meta-dot"></span><span data-i18n="hero.meta.loc">Giza, Egypt</span></span>
           <span class="hero__meta-item"><span class="hero__meta-dot"></span>Health-Insights</span>
-          <span class="hero__meta-item"><span class="hero__meta-dot"></span>CPHIMS Certified</span>
+          <span class="hero__meta-item"><span class="hero__meta-dot"></span><span data-i18n="hero.meta.cert">CPHIMS Certified</span></span>
         </div>
       </div>
     </section>
@@ -164,21 +173,21 @@
               <span id="about-typed-text">Enterprise HIS delivery, end-to-end</span><span class="typed-caret" aria-hidden="true"></span>
             </h2>
 
-            <p class="about-lead">
+            <p class="about-lead" data-i18n-html="about.lead">
               <strong>CPHIMS</strong>-certified EMR Implementation Lead &amp; Business Analyst with
               3+ years of HIS vendor experience and a clinical pharmacy background.
             </p>
 
             <ul class="about-points">
-              <li><strong>EMR Rollouts:</strong> UNRWA New EMR across Jordan, West Bank, Lebanon, Syria, and Gaza.</li>
-              <li><strong>Business Analysis:</strong> Requirements gathering, BRDs/Specs, BPMN 2.0, UAT, and training.</li>
-              <li><strong>Technical Execution:</strong> SQL Server, REST APIs, HL7/DICOM/SNOMED CT, and AI workflows.</li>
+              <li data-i18n-html="about.pt1"><strong>EMR Rollouts:</strong> UNRWA New EMR across Jordan, West Bank, Lebanon, Syria, and Gaza.</li>
+              <li data-i18n-html="about.pt2"><strong>Business Analysis:</strong> Requirements gathering, BRDs/Specs, BPMN 2.0, UAT, and training.</li>
+              <li data-i18n-html="about.pt3"><strong>Technical Execution:</strong> SQL Server, REST APIs, HL7/DICOM/SNOMED CT, and AI workflows.</li>
             </ul>
           </div>
 
           <aside class="ring-card portrait-card" aria-label="Mohamed Tarek El-Tantawy portrait">
             <div class="portrait-card__stage">
-              <span class="portrait-card__tag">CPHIMS &middot; Giza, EG</span>
+              <span class="portrait-card__tag" data-i18n="portrait.tag">CPHIMS &middot; Giza, EG</span>
               <img
                 src="assets/mohamed-profile.jpg"
                 alt="Pixel-art profile portrait of Mohamed Tarek El-Tantawy"
@@ -190,8 +199,8 @@
             <div class="portrait-card__footer">
               <div class="profile-chip">
                 <div>
-                  <div class="profile-chip__name">Mohamed Tarek El-Tantawy</div>
-                  <div class="profile-chip__role">Implementation Lead &amp; BA &middot; Health-Insights</div>
+                  <div class="profile-chip__name" data-i18n="portrait.name">Mohamed Tarek El-Tantawy</div>
+                  <div class="profile-chip__role" data-i18n="portrait.role">Implementation Lead &amp; BA &middot; Health-Insights</div>
                 </div>
               </div>
               <a
@@ -200,6 +209,7 @@
                 rel="noopener noreferrer"
                 class="accent-link"
                 aria-label="Open LinkedIn profile"
+                data-i18n="portrait.link"
               >
                 LinkedIn &rarr;
               </a>
@@ -214,7 +224,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <h2 class="section-title">Impact by the numbers</h2>
+            <h2 class="section-title" data-i18n="figures.title">Impact by the numbers</h2>
           </div>
         </div>
 
@@ -224,10 +234,10 @@
               <circle cx="12" cy="12" r="10" />
               <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
             </svg>
-            <div class="metric-card__value">5 Field Offices</div>
-            <p class="metric-card__label">Jordan, West Bank, Lebanon, Syria &amp; Gaza</p>
+            <div class="metric-card__value" data-i18n="fig1.val">5 Field Offices</div>
+            <p class="metric-card__label" data-i18n="fig1.lbl">Jordan, West Bank, Lebanon, Syria &amp; Gaza</p>
             <div class="metric-card__link">
-              <a href="#projects" class="accent-link">UNRWA EMR rollout &rarr;</a>
+              <a href="#projects" class="accent-link" data-i18n="fig1.link">UNRWA EMR rollout &rarr;</a>
             </div>
           </article>
 
@@ -235,10 +245,10 @@
             <svg class="metric-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M3 12h18M12 3v18" />
             </svg>
-            <div class="metric-card__value">3+ Years</div>
-            <p class="metric-card__label">HIS vendor experience &middot; BA to Implementation Lead</p>
+            <div class="metric-card__value" data-i18n="fig2.val">3+ Years</div>
+            <p class="metric-card__label" data-i18n="fig2.lbl">HIS vendor experience &middot; BA to Implementation Lead</p>
             <div class="metric-card__link">
-              <a href="#experience" class="accent-link">Experience &rarr;</a>
+              <a href="#experience" class="accent-link" data-i18n="fig2.link">Experience &rarr;</a>
             </div>
           </article>
 
@@ -247,10 +257,10 @@
               <path d="M12 15l-2 5 2-1 2 1-2-5z" />
               <circle cx="12" cy="9" r="6" />
             </svg>
-            <div class="metric-card__value">4 Certs &middot; 3.6 GPA</div>
-            <p class="metric-card__label">CPHIMS, DataCamp SQL, MITx 6.431x &amp; SNOMED CT</p>
+            <div class="metric-card__value" data-i18n="fig3.val">4 Certs &middot; 3.6 GPA</div>
+            <p class="metric-card__label" data-i18n="fig3.lbl">CPHIMS, DataCamp SQL, MITx 6.431x &amp; SNOMED CT</p>
             <div class="metric-card__link">
-              <a href="#credentials" class="accent-link">Credentials &rarr;</a>
+              <a href="#credentials" class="accent-link" data-i18n="fig3.link">Credentials &rarr;</a>
             </div>
           </article>
         </div>
@@ -262,35 +272,35 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <h2 class="section-title">Experience</h2>
+            <h2 class="section-title" data-i18n="exp.title">Experience</h2>
           </div>
-          <a href="#projects" class="inline-link">Selected deployments &rarr;</a>
+          <a href="#projects" class="inline-link" data-i18n="exp.link">Selected deployments &rarr;</a>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter experience by domain">
-          <button type="button" class="filter-btn is-active" data-exp-filter="all">All Roles (5)</button>
-          <button type="button" class="filter-btn" data-exp-filter="healthcare-it">Healthcare IT &amp; EMR (2)</button>
-          <button type="button" class="filter-btn" data-exp-filter="support">Technical Support (2)</button>
-          <button type="button" class="filter-btn" data-exp-filter="clinical">Clinical &amp; Pharma (2)</button>
+          <button type="button" class="filter-btn is-active" data-exp-filter="all" data-i18n="exp.filter.all">All Roles (5)</button>
+          <button type="button" class="filter-btn" data-exp-filter="healthcare-it" data-i18n="exp.filter.health">Healthcare IT &amp; EMR (2)</button>
+          <button type="button" class="filter-btn" data-exp-filter="support" data-i18n="exp.filter.support">Technical Support (2)</button>
+          <button type="button" class="filter-btn" data-exp-filter="clinical" data-i18n="exp.filter.clinical">Clinical &amp; Pharma (2)</button>
         </div>
 
         <div class="experience-list">
           <!-- Role 1 -->
           <article class="exp-item" data-category="healthcare-it">
             <div class="exp-meta">
-              <span class="exp-period">Sep 2025 &ndash; Present</span>
+              <span class="exp-period" data-i18n="exp1.period">Sep 2025 &ndash; Present</span>
               <h3 class="exp-company">Health-Insights</h3>
-              <span class="exp-location">Hybrid</span>
-              <span class="exp-badge">Current Role</span>
+              <span class="exp-location" data-i18n="exp1.loc">Hybrid</span>
+              <span class="exp-badge" data-i18n="exp1.badge">Current Role</span>
             </div>
             <div class="exp-body">
-              <h4 class="exp-body__role">Project Implementation Lead &amp; Business Analyst</h4>
+              <h4 class="exp-body__role" data-i18n="exp1.role">Project Implementation Lead &amp; Business Analyst</h4>
               <ul class="exp-bullets">
-                <li>Lead implementation for the UNRWA New EMR across Jordan, West Bank, Lebanon, Syria, and Gaza.</li>
-                <li>Bridge UNRWA stakeholders and vendor teams, driving requirements and resolving cross-functional issues.</li>
-                <li>Coordinate EMR business analysts; standardize requirements, documentation, UAT, and defect management.</li>
-                <li>Partner with the Project Manager on deliverables, risk tracking, and workstream alignment.</li>
-                <li>Run UAT sessions and coordinate functional/technical integrations for end-to-end workflows.</li>
+                <li data-i18n="exp1.b1">Lead implementation for the UNRWA New EMR across Jordan, West Bank, Lebanon, Syria, and Gaza.</li>
+                <li data-i18n="exp1.b2">Bridge UNRWA stakeholders and vendor teams, driving requirements and resolving cross-functional issues.</li>
+                <li data-i18n="exp1.b3">Coordinate EMR business analysts; standardize requirements, documentation, UAT, and defect management.</li>
+                <li data-i18n="exp1.b4">Partner with the Project Manager on deliverables, risk tracking, and workstream alignment.</li>
+                <li data-i18n="exp1.b5">Run UAT sessions and coordinate functional/technical integrations for end-to-end workflows.</li>
               </ul>
             </div>
           </article>
@@ -298,19 +308,19 @@
           <!-- Role 2 -->
           <article class="exp-item" data-category="healthcare-it support">
             <div class="exp-meta">
-              <span class="exp-period">Nov 2023 &ndash; Aug 2025</span>
+              <span class="exp-period" data-i18n="exp2.period">Nov 2023 &ndash; Aug 2025</span>
               <h3 class="exp-company">Health-Insights</h3>
-              <span class="exp-location">Hybrid</span>
-              <span class="exp-badge">HIS &middot; Pharmacy Module</span>
+              <span class="exp-location" data-i18n="exp2.loc">Hybrid</span>
+              <span class="exp-badge" data-i18n="exp2.badge">HIS &middot; Pharmacy Module</span>
             </div>
             <div class="exp-body">
-              <h4 class="exp-body__role">Application Support Specialist (Pharmacy Module) / Business Analyst</h4>
+              <h4 class="exp-body__role" data-i18n="exp2.role">Application Support Specialist (Pharmacy Module) / Business Analyst</h4>
               <ul class="exp-bullets">
-                <li>Supported the HIS Pharmacy module, troubleshooting production issues for pharmacists and clinicians.</li>
-                <li>Gathered clinical and pharmacy requirements, translating operational workflows into system enhancements.</li>
-                <li>Contributed across the SDLC: requirements analysis, validation, issue tracking, and post-launch support.</li>
-                <li>Executed Pharmacy module UAT, defect tracking, and user/technical documentation.</li>
-                <li>Built client-specific SQL and Crystal Reports solutions for pharmacy and hospital management.</li>
+                <li data-i18n="exp2.b1">Supported the HIS Pharmacy module, troubleshooting production issues for pharmacists and clinicians.</li>
+                <li data-i18n="exp2.b2">Gathered clinical and pharmacy requirements, translating operational workflows into system enhancements.</li>
+                <li data-i18n="exp2.b3">Contributed across the SDLC: requirements analysis, validation, issue tracking, and post-launch support.</li>
+                <li data-i18n="exp2.b4">Executed Pharmacy module UAT, defect tracking, and user/technical documentation.</li>
+                <li data-i18n="exp2.b5">Built client-specific SQL and Crystal Reports solutions for pharmacy and hospital management.</li>
               </ul>
             </div>
           </article>
@@ -318,17 +328,17 @@
           <!-- Role 3 -->
           <article class="exp-item" data-category="support">
             <div class="exp-meta">
-              <span class="exp-period">Oct 2022 &ndash; Nov 2023</span>
+              <span class="exp-period" data-i18n="exp3.period">Oct 2022 &ndash; Nov 2023</span>
               <h3 class="exp-company">Foodhub UK</h3>
-              <span class="exp-location">SmartVillage &ndash; Hybrid</span>
-              <span class="exp-badge">L1 / L2 Support</span>
+              <span class="exp-location" data-i18n="exp3.loc">SmartVillage &ndash; Hybrid</span>
+              <span class="exp-badge" data-i18n="exp3.badge">L1 / L2 Support</span>
             </div>
             <div class="exp-body">
-              <h4 class="exp-body__role">Application Support Specialist</h4>
+              <h4 class="exp-body__role" data-i18n="exp3.role">Application Support Specialist</h4>
               <ul class="exp-bullets">
-                <li>Delivered L1/L2 support across Takeaway Web, Mobile apps, POS systems, and Self-Ordering Kiosks.</li>
-                <li>Diagnosed and resolved software incidents on customer-facing ordering platforms.</li>
-                <li>Escalated and resolved complex defects alongside internal App and Web engineering teams.</li>
+                <li data-i18n="exp3.b1">Delivered L1/L2 support across Takeaway Web, Mobile apps, POS systems, and Self-Ordering Kiosks.</li>
+                <li data-i18n="exp3.b2">Diagnosed and resolved software incidents on customer-facing ordering platforms.</li>
+                <li data-i18n="exp3.b3">Escalated and resolved complex defects alongside internal App and Web engineering teams.</li>
               </ul>
             </div>
           </article>
@@ -336,16 +346,16 @@
           <!-- Role 4 -->
           <article class="exp-item" data-category="clinical">
             <div class="exp-meta">
-              <span class="exp-period">July 2021 &ndash; Oct 2022</span>
+              <span class="exp-period" data-i18n="exp4.period">July 2021 &ndash; Oct 2022</span>
               <h3 class="exp-company">Parkville Pharmaceuticals</h3>
-              <span class="exp-location">Egypt</span>
-              <span class="exp-badge">Commercial Pharma</span>
+              <span class="exp-location" data-i18n="exp4.loc">Egypt</span>
+              <span class="exp-badge" data-i18n="exp4.badge">Commercial Pharma</span>
             </div>
             <div class="exp-body">
-              <h4 class="exp-body__role">Medical Sales Representative</h4>
+              <h4 class="exp-body__role" data-i18n="exp4.role">Medical Sales Representative</h4>
               <ul class="exp-bullets">
-                <li>Promoted the Sulfax suite and Enera Collagen sachets to clinicians around patient treatment needs.</li>
-                <li>Built physician relationships driving prescription growth and market penetration.</li>
+                <li data-i18n="exp4.b1">Promoted the Sulfax suite and Enera Collagen sachets to clinicians around patient treatment needs.</li>
+                <li data-i18n="exp4.b2">Built physician relationships driving prescription growth and market penetration.</li>
               </ul>
             </div>
           </article>
@@ -353,16 +363,16 @@
           <!-- Role 5 -->
           <article class="exp-item" data-category="clinical">
             <div class="exp-meta">
-              <span class="exp-period">May 2018 &ndash; Jun 2021</span>
+              <span class="exp-period" data-i18n="exp5.period">May 2018 &ndash; Jun 2021</span>
               <h3 class="exp-company">Desouky Pharmacy</h3>
-              <span class="exp-location">Egypt</span>
-              <span class="exp-badge">Clinical Foundation</span>
+              <span class="exp-location" data-i18n="exp5.loc">Egypt</span>
+              <span class="exp-badge" data-i18n="exp5.badge">Clinical Foundation</span>
             </div>
             <div class="exp-body">
-              <h4 class="exp-body__role">Retail Pharmacist</h4>
+              <h4 class="exp-body__role" data-i18n="exp5.role">Retail Pharmacist</h4>
               <ul class="exp-bullets">
-                <li>Dispensed prescriptions accurately and safely while building customer trust.</li>
-                <li>Managed controlled medications, inventory, and monthly stock takes, lifting shift sales within 3 months.</li>
+                <li data-i18n="exp5.b1">Dispensed prescriptions accurately and safely while building customer trust.</li>
+                <li data-i18n="exp5.b2">Managed controlled medications, inventory, and monthly stock takes, lifting shift sales within 3 months.</li>
               </ul>
             </div>
           </article>
@@ -375,9 +385,9 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <h2 class="section-title">Selected projects</h2>
+            <h2 class="section-title" data-i18n="proj.title">Selected projects</h2>
           </div>
-          <a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer" class="inline-link">
+          <a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="proj.link">
             github.com/m0tarkus &rarr;
           </a>
         </div>
@@ -399,10 +409,10 @@
             </div>
             <div class="project-card__body">
               <div class="project-card__top">
-                <h3 class="project-card__title">UNRWA EMR Implementation (Jordan)</h3>
-                <span class="project-card__date">Sep 2025 &ndash; Present</span>
+                <h3 class="project-card__title" data-i18n="proj1.title">UNRWA EMR Implementation (Jordan)</h3>
+                <span class="project-card__date" data-i18n="proj1.date">Sep 2025 &ndash; Present</span>
               </div>
-              <p class="project-card__desc">
+              <p class="project-card__desc" data-i18n="proj1.desc">
                 Cross-functional coordination, requirements gathering, and workflow automation for a UN EMR rollout.
               </p>
               <div class="project-card__tags">
@@ -431,10 +441,10 @@
             </div>
             <div class="project-card__body">
               <div class="project-card__top">
-                <h3 class="project-card__title">NCI Egypt DB Migration &amp; Upgrades</h3>
-                <span class="project-card__date">Jun &ndash; Jul 2025</span>
+                <h3 class="project-card__title" data-i18n="proj2.title">NCI Egypt DB Migration &amp; Upgrades</h3>
+                <span class="project-card__date" data-i18n="proj2.date">Jun &ndash; Jul 2025</span>
               </div>
-              <p class="project-card__desc">
+              <p class="project-card__desc" data-i18n="proj2.desc">
                 Database migration and HIS upgrades with verified data integrity and minimal downtime.
               </p>
               <div class="project-card__tags">
@@ -460,10 +470,10 @@
             </div>
             <div class="project-card__body">
               <div class="project-card__top">
-                <h3 class="project-card__title">Egypt Air Hospital Pharmacy Go-Live</h3>
-                <span class="project-card__date">Jan &ndash; Mar 2025</span>
+                <h3 class="project-card__title" data-i18n="proj3.title">Egypt Air Hospital Pharmacy Go-Live</h3>
+                <span class="project-card__date" data-i18n="proj3.date">Jan &ndash; Mar 2025</span>
               </div>
-              <p class="project-card__desc">
+              <p class="project-card__desc" data-i18n="proj3.desc">
                 Directed pharmacy module go-live, end-user training, and post-launch technical support.
               </p>
               <div class="project-card__tags">
@@ -489,10 +499,10 @@
             </div>
             <div class="project-card__body">
               <div class="project-card__top">
-                <h3 class="project-card__title">Egyptian State University Hospitals</h3>
-                <span class="project-card__date">Jul 2024 &ndash; Jul 2025</span>
+                <h3 class="project-card__title" data-i18n="proj4.title">Egyptian State University Hospitals</h3>
+                <span class="project-card__date" data-i18n="proj4.date">Jul 2024 &ndash; Jul 2025</span>
               </div>
-              <p class="project-card__desc">
+              <p class="project-card__desc" data-i18n="proj4.desc">
                 Ongoing HIS support, custom SQL/Crystal Reports solutions, and workflow troubleshooting.
               </p>
               <div class="project-card__tags">
@@ -518,10 +528,10 @@
             </div>
             <div class="project-card__body">
               <div class="project-card__top">
-                <h3 class="project-card__title">Pharmacy Application Documentation Web App</h3>
-                <span class="project-card__date">Jan 2025 &ndash; Present</span>
+                <h3 class="project-card__title" data-i18n="proj5.title">Pharmacy Application Documentation Web App</h3>
+                <span class="project-card__date" data-i18n="proj5.date">Jan 2025 &ndash; Present</span>
               </div>
-              <p class="project-card__desc">
+              <p class="project-card__desc" data-i18n="proj5.desc">
                 Full-stack static documentation site with secure user authentication for Pharmacy HIS guides.
               </p>
               <div class="project-card__tags">
@@ -540,14 +550,15 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <h2 class="section-title">Recommendations</h2>
-            <p class="section-subtitle">What colleagues and partners wrote on LinkedIn.</p>
+            <h2 class="section-title" data-i18n="rec.title">Recommendations</h2>
+            <p class="section-subtitle" data-i18n="rec.subtitle">What colleagues and partners wrote on LinkedIn.</p>
           </div>
           <a
             href="https://www.linkedin.com/in/m-tt/details/recommendations/"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-link"
+            data-i18n="rec.more"
           >
             More on LinkedIn &rarr;
           </a>
@@ -561,7 +572,7 @@
                 <div class="rec-avatar" aria-hidden="true">HA</div>
                 <div>
                   <div class="rec-card__name">Hassan Aboulhamayed</div>
-                  <div class="rec-card__role">Application Specialist @ Health-Insights</div>
+                  <div class="rec-card__role" data-i18n="rec1.role">Application Specialist @ Health-Insights</div>
                 </div>
               </div>
               <a
@@ -578,20 +589,20 @@
             </div>
 
             <div>
-              <p class="rec-card__quote">
+              <p class="rec-card__quote" data-i18n="rec1.quote">
                 &ldquo;Mohamed consistently impressed me with his curiosity, innovative thinking, and exceptional
                 attention to detail. He took the initiative to develop backend documentation for the Pharmacy Module
                 and successfully managed a project for UNRWA, coordinating effectively between their team, our
                 technical leads, and product owners.&rdquo;
               </p>
               <div class="rec-card__extra">
-                <p>
+                <p data-i18n="rec1.extra1">
                   I had the pleasure of working alongside Mohamed as an Application Specialist within the Pharmacy
                   Module at Health-Insights. If there&rsquo;s one thing you can always count on with Mohamed,
                   it&rsquo;s that he will ask &ldquo;Why?&rdquo; and probably keep asking until he fully understands
                   how things work and how they can be improved!
                 </p>
-                <p>
+                <p data-i18n="rec1.extra2">
                   Mohamed is a proactive, resourceful, and dedicated professional who combines technical understanding
                   with a genuine passion for learning and problem-solving. I highly recommend him to any team looking
                   for someone who takes ownership and always looks for ways to make things better.
@@ -600,7 +611,7 @@
             </div>
 
             <div class="rec-card__foot">
-              <span>Dec 5, 2026 &middot; Same team</span>
+              <span data-i18n="rec1.meta">Dec 5, 2026 &middot; Same team</span>
               <button type="button" class="rec-toggle" data-rec-toggle aria-expanded="false">Read full &rarr;</button>
             </div>
           </article>
@@ -612,7 +623,7 @@
                 <div class="rec-avatar" aria-hidden="true">AE</div>
                 <div>
                   <div class="rec-card__name">Ahmed Emad</div>
-                  <div class="rec-card__role">Health Informatics Consultant @ Health-Insights</div>
+                  <div class="rec-card__role" data-i18n="rec2.role">Health Informatics Consultant @ Health-Insights</div>
                 </div>
               </div>
               <a
@@ -629,17 +640,17 @@
             </div>
 
             <div>
-              <p class="rec-card__quote">
+              <p class="rec-card__quote" data-i18n="rec2.quote">
                 &ldquo;Mohamed is a valuable addition to any team. He has a genuine ability to innovate and
                 continuously improve the way things are done, rather than simply focusing on completing his
                 assigned tasks.&rdquo;
               </p>
               <div class="rec-card__extra">
-                <p>
+                <p data-i18n="rec2.extra1">
                   He is always driven to achieve more and strive for better, while remaining open to feedback and
                   eager to learn from everyone around him.
                 </p>
-                <p>
+                <p data-i18n="rec2.extra2">
                   Beyond his professional capabilities, Mohamed has a calm, friendly, and approachable personality,
                   and is always cooperative and supportive of his colleagues. It has been a pleasure working with him,
                   and I highly recommend him.
@@ -648,7 +659,7 @@
             </div>
 
             <div class="rec-card__foot">
-              <span>Dec 8, 2026 &middot; Same team</span>
+              <span data-i18n="rec2.meta">Dec 8, 2026 &middot; Same team</span>
               <button type="button" class="rec-toggle" data-rec-toggle aria-expanded="false">Read full &rarr;</button>
             </div>
           </article>
@@ -660,7 +671,7 @@
                 <div class="rec-avatar" aria-hidden="true">GA</div>
                 <div>
                   <div class="rec-card__name">Gamal Adel</div>
-                  <div class="rec-card__role">EMR Implementation Specialist &middot; Healthcare Data Analyst</div>
+                  <div class="rec-card__role" data-i18n="rec3.role">EMR Implementation Specialist &middot; Healthcare Data Analyst</div>
                 </div>
               </div>
               <a
@@ -677,18 +688,18 @@
             </div>
 
             <div>
-              <p class="rec-card__quote">
+              <p class="rec-card__quote" data-i18n="rec3.quote">
                 &ldquo;What makes Mohamed stand out is his ability to look at things from a different perspective.
                 He brings fresh ideas, challenges the usual way of thinking, and helps the team see things more
                 clearly and find better solutions.&rdquo;
               </p>
               <div class="rec-card__extra">
-                <p>
+                <p data-i18n="rec3.extra1">
                   Working with Mohamed has been a genuinely great experience. Mohamed is always willing to help anyone
                   who needs support, share his knowledge, and make sure no one is left struggling with a problem. This
                   creates a sense of confidence and trust within the team, knowing that you can always count on him.
                 </p>
-                <p>
+                <p data-i18n="rec3.extra2">
                   I&rsquo;m truly glad I had the opportunity to work alongside him, and I highly recommend Mohamed to
                   any team looking for someone who combines technical knowledge, collaboration, a supportive attitude,
                   and a genuine team spirit.
@@ -697,7 +708,7 @@
             </div>
 
             <div class="rec-card__foot">
-              <span>Dec 8, 2026 &middot; Same team</span>
+              <span data-i18n="rec3.meta">Dec 8, 2026 &middot; Same team</span>
               <button type="button" class="rec-toggle" data-rec-toggle aria-expanded="false">Read full &rarr;</button>
             </div>
           </article>
@@ -709,7 +720,7 @@
                 <div class="rec-avatar" aria-hidden="true">AM</div>
                 <div>
                   <div class="rec-card__name">Ahmed Mostafa Metwally</div>
-                  <div class="rec-card__role">Creative Problem-Solver &middot; Entrepreneurial Thinker</div>
+                  <div class="rec-card__role" data-i18n="rec4.role">Creative Problem-Solver &middot; Entrepreneurial Thinker</div>
                 </div>
               </div>
               <a
@@ -726,13 +737,13 @@
             </div>
 
             <div>
-              <p class="rec-card__quote">
+              <p class="rec-card__quote" data-i18n="rec4.quote">
                 &ldquo;Your vision and intellect and your unique way to approach every challenge with integrity and
                 wisdom have always inspired me and motivated me to work alongside you. A natural leader and a voice
                 for people to follow.&rdquo;
               </p>
               <div class="rec-card__extra">
-                <p>
+                <p data-i18n="rec4.extra1">
                   It&rsquo;s an honor to receive these kind words from a man that I truly respect and admire. You&rsquo;re
                   destined for greatness and success, believe these words my friend. One day the world will witness
                   your huge impact. May our professional journeys reunite once more.
@@ -741,7 +752,7 @@
             </div>
 
             <div class="rec-card__foot">
-              <span>Apr 26, 2025 &middot; Cross-company</span>
+              <span data-i18n="rec4.meta">Apr 26, 2025 &middot; Cross-company</span>
               <button type="button" class="rec-toggle" data-rec-toggle aria-expanded="false">Read full &rarr;</button>
             </div>
           </article>
@@ -754,14 +765,14 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <h2 class="section-title">Skills &amp; stack</h2>
+            <h2 class="section-title" data-i18n="skills.title">Skills &amp; stack</h2>
           </div>
         </div>
 
         <!-- 3 Top Hairline Pillars -->
         <div class="pillars-grid">
           <div class="pillar">
-            <h3 class="pillar__title">Healthcare IT &amp; Integration</h3>
+            <h3 class="pillar__title" data-i18n="skills.p1">Healthcare IT &amp; Integration</h3>
             <div class="pillar__list">
               <span class="skill-chip">EHR / EMR</span>
               <span class="skill-chip">HIS Implementation</span>
@@ -775,7 +786,7 @@
           </div>
 
           <div class="pillar">
-            <h3 class="pillar__title">Business Analysis &amp; Delivery</h3>
+            <h3 class="pillar__title" data-i18n="skills.p2">Business Analysis &amp; Delivery</h3>
             <div class="pillar__list">
               <span class="skill-chip">Requirements</span>
               <span class="skill-chip">Gap-Fit Analysis</span>
@@ -788,7 +799,7 @@
           </div>
 
           <div class="pillar">
-            <h3 class="pillar__title">AI &amp; Agentic Workflows</h3>
+            <h3 class="pillar__title" data-i18n="skills.p3">AI &amp; Agentic Workflows</h3>
             <div class="pillar__list">
               <span class="skill-chip">Google Gemini</span>
               <span class="skill-chip">Google Antigravity</span>
@@ -803,18 +814,18 @@
 
         <!-- Complete Filterable Skills Matrix -->
         <div class="filter-bar" role="tablist" aria-label="Filter skill groups">
-          <button type="button" class="filter-btn is-active" data-skill-filter="all">All Categories</button>
-          <button type="button" class="filter-btn" data-skill-filter="tech">Technical &amp; Infra</button>
-          <button type="button" class="filter-btn" data-skill-filter="health">Healthcare IT</button>
-          <button type="button" class="filter-btn" data-skill-filter="ba">Business Analysis</button>
-          <button type="button" class="filter-btn" data-skill-filter="ai">AI &amp; Agents</button>
-          <button type="button" class="filter-btn" data-skill-filter="ops">Monitoring &amp; PM</button>
+          <button type="button" class="filter-btn is-active" data-skill-filter="all" data-i18n="skills.f.all">All Categories</button>
+          <button type="button" class="filter-btn" data-skill-filter="tech" data-i18n="skills.f.tech">Technical &amp; Infra</button>
+          <button type="button" class="filter-btn" data-skill-filter="health" data-i18n="skills.f.health">Healthcare IT</button>
+          <button type="button" class="filter-btn" data-skill-filter="ba" data-i18n="skills.f.ba">Business Analysis</button>
+          <button type="button" class="filter-btn" data-skill-filter="ai" data-i18n="skills.f.ai">AI &amp; Agents</button>
+          <button type="button" class="filter-btn" data-skill-filter="ops" data-i18n="skills.f.ops">Monitoring &amp; PM</button>
         </div>
 
         <div class="skills-matrix">
           <article class="ring-card skill-group-card" data-skill-cat="tech">
             <div class="skill-group-card__head">
-              <h3 class="skill-group-card__title">Technical Skills &amp; Infrastructure</h3>
+              <h3 class="skill-group-card__title" data-i18n="skills.g1">Technical Skills &amp; Infrastructure</h3>
               <span class="skill-group-card__count">22</span>
             </div>
             <div class="pillar__list">
@@ -845,7 +856,7 @@
 
           <article class="ring-card skill-group-card" data-skill-cat="ba">
             <div class="skill-group-card__head">
-              <h3 class="skill-group-card__title">Business Analysis</h3>
+              <h3 class="skill-group-card__title" data-i18n="skills.g2">Business Analysis</h3>
               <span class="skill-group-card__count">17</span>
             </div>
             <div class="pillar__list">
@@ -871,7 +882,7 @@
 
           <article class="ring-card skill-group-card" data-skill-cat="health">
             <div class="skill-group-card__head">
-              <h3 class="skill-group-card__title">Healthcare IT &amp; Integration</h3>
+              <h3 class="skill-group-card__title" data-i18n="skills.g3">Healthcare IT &amp; Integration</h3>
               <span class="skill-group-card__count">10</span>
             </div>
             <div class="pillar__list">
@@ -890,7 +901,7 @@
 
           <article class="ring-card skill-group-card" data-skill-cat="ai">
             <div class="skill-group-card__head">
-              <h3 class="skill-group-card__title">AI &amp; Agentic Tools</h3>
+              <h3 class="skill-group-card__title" data-i18n="skills.g4">AI &amp; Agentic Tools</h3>
               <span class="skill-group-card__count">10</span>
             </div>
             <div class="pillar__list">
@@ -909,7 +920,7 @@
 
           <article class="ring-card skill-group-card" data-skill-cat="ops">
             <div class="skill-group-card__head">
-              <h3 class="skill-group-card__title">Monitoring &amp; Support Tools</h3>
+              <h3 class="skill-group-card__title" data-i18n="skills.g5">Monitoring &amp; Support Tools</h3>
               <span class="skill-group-card__count">12</span>
             </div>
             <div class="pillar__list">
@@ -930,7 +941,7 @@
 
           <article class="ring-card skill-group-card" data-skill-cat="ops">
             <div class="skill-group-card__head">
-              <h3 class="skill-group-card__title">Project Management, Soft Skills &amp; Languages</h3>
+              <h3 class="skill-group-card__title" data-i18n="skills.g6">Project Management, Soft Skills &amp; Languages</h3>
               <span class="skill-group-card__count">PM + C2 / Native</span>
             </div>
             <div class="pillar__list">
@@ -956,8 +967,8 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <h2 class="section-title">Interactive profile shell</h2>
-            <p class="section-subtitle">Query my resume directly from the terminal.</p>
+            <h2 class="section-title" data-i18n="shell.title">Interactive profile shell</h2>
+            <p class="section-subtitle" data-i18n="shell.subtitle">Query my resume directly from the terminal.</p>
           </div>
         </div>
 
@@ -1007,7 +1018,7 @@ Location : Giza, Egypt</div>
                     type="text"
                     class="terminal-input"
                     id="terminal-input"
-                    placeholder="Type a command (try: help, projects, certs)..."
+                    placeholder="Type a command (try: help, projects, lang ar)..."
                     aria-label="Terminal command input"
                   />
                 </form>
@@ -1076,7 +1087,7 @@ Location : Giza, Egypt</div>
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <h2 class="section-title">Certifications &amp; education</h2>
+            <h2 class="section-title" data-i18n="cred.title">Certifications &amp; education</h2>
           </div>
         </div>
 
@@ -1091,10 +1102,10 @@ Location : Giza, Egypt</div>
               </div>
               <span class="cert-card__code">HIMSS</span>
             </div>
-            <p class="cert-card__desc">
+            <p class="cert-card__desc" data-i18n="cert1.desc">
               Certified Professional in Health Information and Management Systems.
             </p>
-            <div class="cert-card__footer">Healthcare IT</div>
+            <div class="cert-card__footer" data-i18n="cert1.foot">Healthcare IT</div>
           </article>
 
           <article class="ring-card ring-card--hover cert-card">
@@ -1109,10 +1120,10 @@ Location : Giza, Egypt</div>
               </div>
               <span class="cert-card__code">DataCamp</span>
             </div>
-            <p class="cert-card__desc">
+            <p class="cert-card__desc" data-i18n="cert2.desc">
               Relational databases, SQL querying, and reporting pipelines.
             </p>
-            <div class="cert-card__footer">Data &amp; SQL</div>
+            <div class="cert-card__footer" data-i18n="cert2.foot">Data &amp; SQL</div>
           </article>
 
           <article class="ring-card ring-card--hover cert-card">
@@ -1126,10 +1137,10 @@ Location : Giza, Egypt</div>
               </div>
               <span class="cert-card__code">MITx</span>
             </div>
-            <p class="cert-card__desc">
+            <p class="cert-card__desc" data-i18n="cert3.desc">
               Statistics and Data Science &mdash; MITx MicroMasters Program.
             </p>
-            <div class="cert-card__footer">Data Science</div>
+            <div class="cert-card__footer" data-i18n="cert3.foot">Data Science</div>
           </article>
 
           <article class="ring-card ring-card--hover cert-card">
@@ -1143,19 +1154,19 @@ Location : Giza, Egypt</div>
               </div>
               <span class="cert-card__code">SNOMED Int.</span>
             </div>
-            <p class="cert-card__desc">
+            <p class="cert-card__desc" data-i18n="cert4.desc">
               SNOMED CT Foundation &mdash; clinical terminology and interoperability.
             </p>
-            <div class="cert-card__footer">Interoperability</div>
+            <div class="cert-card__footer" data-i18n="cert4.foot">Interoperability</div>
           </article>
         </div>
 
         <!-- Education Highlight Bar -->
         <div class="ring-card education-box">
           <div>
-            <div class="education-box__label">Education &middot; June 2021 &middot; Egypt</div>
-            <h3 class="education-box__title">Modern Science &amp; Arts (MSA) University</h3>
-            <p class="education-box__sub">
+            <div class="education-box__label" data-i18n="edu.label">Education &middot; June 2021 &middot; Egypt</div>
+            <h3 class="education-box__title" data-i18n="edu.title">Modern Science &amp; Arts (MSA) University</h3>
+            <p class="education-box__sub" data-i18n="edu.sub">
               BSc Pharmaceutical Sciences &mdash; Dual Degree Validated by University of Greenwich, UK
             </p>
           </div>
@@ -1163,11 +1174,11 @@ Location : Giza, Egypt</div>
           <div class="education-box__meta">
             <div class="edu-stat">
               <div class="edu-stat__val">3.6</div>
-              <div class="edu-stat__lbl">GPA</div>
+              <div class="edu-stat__lbl" data-i18n="edu.gpa">GPA</div>
             </div>
             <div class="edu-stat">
               <div class="edu-stat__val">UK / EG</div>
-              <div class="edu-stat__lbl">Dual Validated</div>
+              <div class="edu-stat__lbl" data-i18n="edu.dual">Dual Validated</div>
             </div>
           </div>
         </div>
@@ -1179,42 +1190,42 @@ Location : Giza, Egypt</div>
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <h2 class="section-title">Contact</h2>
+            <h2 class="section-title" data-i18n="contact.title">Contact</h2>
           </div>
         </div>
 
         <div class="contact-grid">
           <article class="ring-card ring-card--hover contact-card">
-            <span class="contact-card__label">Email</span>
+            <span class="contact-card__label" data-i18n="contact.email.lbl">Email</span>
             <span class="contact-card__value">mohamed84tarek@gmail.com</span>
             <div class="contact-card__action">
-              <a href="mailto:mohamed84tarek@gmail.com" class="accent-link">Send email &rarr;</a>
-              <button type="button" class="inline-link" data-copy="mohamed84tarek@gmail.com">Copy</button>
+              <a href="mailto:mohamed84tarek@gmail.com" class="accent-link" data-i18n="contact.email.act">Send email &rarr;</a>
+              <button type="button" class="inline-link" data-copy="mohamed84tarek@gmail.com" data-i18n="contact.copy">Copy</button>
             </div>
           </article>
 
           <article class="ring-card ring-card--hover contact-card">
-            <span class="contact-card__label">Phone</span>
+            <span class="contact-card__label" data-i18n="contact.phone.lbl">Phone</span>
             <span class="contact-card__value">+20 1017118217</span>
             <div class="contact-card__action">
-              <a href="tel:+201017118217" class="accent-link">Call &rarr;</a>
-              <button type="button" class="inline-link" data-copy="+20 1017118217">Copy</button>
+              <a href="tel:+201017118217" class="accent-link" data-i18n="contact.phone.act">Call &rarr;</a>
+              <button type="button" class="inline-link" data-copy="+20 1017118217" data-i18n="contact.copy">Copy</button>
             </div>
           </article>
 
           <article class="ring-card ring-card--hover contact-card">
-            <span class="contact-card__label">LinkedIn</span>
+            <span class="contact-card__label" data-i18n="contact.li.lbl">LinkedIn</span>
             <span class="contact-card__value">linkedin.com/in/m-tt</span>
             <div class="contact-card__action">
-              <a href="https://linkedin.com/in/m-tt" target="_blank" rel="noopener noreferrer" class="accent-link">Open profile &rarr;</a>
+              <a href="https://linkedin.com/in/m-tt" target="_blank" rel="noopener noreferrer" class="accent-link" data-i18n="contact.li.act">Open profile &rarr;</a>
             </div>
           </article>
 
           <article class="ring-card ring-card--hover contact-card">
-            <span class="contact-card__label">GitHub</span>
+            <span class="contact-card__label" data-i18n="contact.gh.lbl">GitHub</span>
             <span class="contact-card__value">github.com/m0tarkus</span>
             <div class="contact-card__action">
-              <a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer" class="accent-link">View repos &rarr;</a>
+              <a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer" class="accent-link" data-i18n="contact.gh.act">View repos &rarr;</a>
             </div>
           </article>
         </div>
@@ -1227,37 +1238,37 @@ Location : Giza, Egypt</div>
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand-wordmark">Mohamed Tarek El-Tantawy</div>
-          <p class="footer-brand-desc">
+          <div class="footer-brand-wordmark" data-i18n="footer.brand">Mohamed Tarek El-Tantawy</div>
+          <p class="footer-brand-desc" data-i18n="footer.desc">
             CPHIMS &middot; Project Implementation Lead &amp; Business Analyst &middot; Giza, Egypt.
           </p>
         </div>
 
         <div>
-          <div class="footer-col__title">Explore</div>
+          <div class="footer-col__title" data-i18n="footer.explore">Explore</div>
           <ul class="footer-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#recommendations">Recommendations</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#credentials">Credentials</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#recommendations" data-i18n="nav.recommendations">Recommendations</a></li>
+            <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+            <li><a href="#credentials" data-i18n="nav.credentials">Credentials</a></li>
           </ul>
         </div>
 
         <div>
-          <div class="footer-col__title">Connect</div>
+          <div class="footer-col__title" data-i18n="footer.connect">Connect</div>
           <ul class="footer-links">
-            <li><a href="mailto:mohamed84tarek@gmail.com">Email</a></li>
-            <li><a href="https://linkedin.com/in/m-tt" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="mailto:mohamed84tarek@gmail.com" data-i18n="contact.email.lbl">Email</a></li>
+            <li><a href="https://linkedin.com/in/m-tt" target="_blank" rel="noopener noreferrer" data-i18n="contact.li.lbl">LinkedIn</a></li>
+            <li><a href="https://github.com/m0tarkus" target="_blank" rel="noopener noreferrer" data-i18n="contact.gh.lbl">GitHub</a></li>
             <li><a href="tel:+201017118217">+20 1017118217</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Mohamed Tarek El-Tantawy &middot; Giza, Egypt</span>
+        <span data-i18n="footer.copy">&copy; 2026 Mohamed Tarek El-Tantawy &middot; Giza, Egypt</span>
         <span><a href="mailto:mohamed84tarek@gmail.com" class="inline-link">mohamed84tarek@gmail.com</a></span>
       </div>
     </div>
